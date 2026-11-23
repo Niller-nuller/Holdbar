@@ -1,0 +1,14 @@
+// Test for alle retter 200
+// Test for navn 200 navn eksitere, 404 navn eksitere ikke.
+// Test for 200 katogori eksitere, 404 katogori eksitere ikke.
+// Test for 200 for lande katogori, 404 katogori eksitere ikke.
+// Test for 200 retter med ingridence eksitere, 204 ingen retter passer ingadiencer.
+import {test, expect } from 'vitest';
+import request from 'supertest';
+import {app} from '../holdbar/app.js';
+
+test('GET /api/meals returns all meals', async () => {
+    const response = await request(app)
+        .get('/api/meals');
+    expect(response.status).toBe(200);
+});
