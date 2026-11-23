@@ -15,7 +15,7 @@ async function createUser (email, password) {
         await newUser.save();
         return newUser;
     } catch (error) {
-        throw createError(500, 'Error creating user');
+        throw createError(409, 'error email is already in use');
     }
 }
 module.exports = {
