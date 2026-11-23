@@ -4,21 +4,32 @@
   "description": "",
   "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Niller-nuller/Holdbar.git"
+    "url": "git+https://github.com/Niller-nuller/Holdbar.git"
   },
   "private": true,
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "joi-password": "^4.3.0",
     "mongoose": "^9.12.3",
     "morgan": "^1.12.1",
     "vitest": "^5.1.1"
   },
   "devDependencies": {
     "supertest": "^7.3.2"
-  }
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Niller-nuller/Holdbar/issues"
+  },
+  "homepage": "https://github.com/Niller-nuller/Holdbar#readme"
 }

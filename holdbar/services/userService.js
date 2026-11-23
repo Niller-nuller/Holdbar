@@ -1,7 +1,12 @@
 const User = require('../models/User');
-const mongoose = require('mongoose');
-const path = require('path');
 const bcrypt = require('bcryptjs');
+
+
+function createError(status, message) {
+    const error = new Error(message);
+    error.status = status;
+    return error;
+}
 
 async function createUser (email, password) {
     try {
@@ -10,7 +15,7 @@ async function createUser (email, password) {
         await newUser.save();
         return newUser;
     } catch (error) {
-        throw error;
+        throw createError(500, 'Error creating user');
     }
 }
 module.exports = {

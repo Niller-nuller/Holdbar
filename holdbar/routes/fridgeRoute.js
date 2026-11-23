@@ -1,9 +1,11 @@
 const express = require('express');
 const userController = require('../controllers/userController');
+const validateUser = require("../middelwares/validateUser");
+const
 
 const router = express.Router();
 
-router.post('/createuser', userController.createUser);
+router.post('/createuser', validateUser, userController.createUser);
 
 
 
