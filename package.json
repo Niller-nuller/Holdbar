@@ -1,0 +1,36 @@
+{
+  "name": "holdbar",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Niller-nuller/Holdbar.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Niller-nuller/Holdbar/issues"
+  },
+  "homepage": "https://github.com/Niller-nuller/Holdbar#readme",
+  "dependencies": {
+    "axios": "^1.21.1",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "epxress": "^0.0.1-security",
+    "express": "^5.3.0",
+    "joi": "^18.3.2",
+    "mongoose": "^9.12.3",
+    "morgan": "^1.12.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.1"
+  }
+}
