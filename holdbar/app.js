@@ -1,7 +1,7 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const morgan = require('morgan');
-const fridgeRoutes = require('routes/fridgeRoute.js')
+const fridgeRoutes = require('./routes/fridgeRoute.js')
 
 const app = express();
 app.use(morgan('dev'));
