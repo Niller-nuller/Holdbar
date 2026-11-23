@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const createUser = async (email, password) => {
+async function createUser (email, password) {
     try {
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = new User({ email, password: hashedPassword });

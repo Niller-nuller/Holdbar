@@ -1,9 +1,9 @@
 const express = require('express');
-const fridgeController = require('../controllers/userController');
+const userController = require('../controllers/userController');
 
 const router = express.Router();
 
-router.post('/createuser', fridgeController.createUser);
+router.post('/createuser', userController.createUser);
 
 
 

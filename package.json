@@ -1,0 +1,24 @@
+{
+  "name": "holdbar",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Niller-nuller/Holdbar.git"
+  },
+  "private": true,
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "mongoose": "^9.12.3",
+    "morgan": "^1.12.1",
+    "vitest": "^5.1.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
+}
