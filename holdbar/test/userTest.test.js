@@ -1,11 +1,11 @@
-import { test, expect, beforeAll, beforeEach, afterAll } from 'vitest';
+import {afterAll, beforeAll, beforeEach, expect, test} from 'vitest';
 import request from 'supertest';
 import {app} from '../app.js';
 import mongoose from 'mongoose';
 
 const user = {
-    email: 'mark122@livemail.dk',
-    password: 'password123'
+    email: '',
+    password: ''
 };
 
 beforeAll(async () => {
@@ -22,6 +22,9 @@ afterAll(async () => {
 });
 
 test('POST /api/createuser - should create a new user', async () => {
+    user.email = 'mark122@livemail.dk'
+    user.password = 'password123'
+
     const response = await request(app)
         .post('/api/createuser')
         .send(user);
@@ -29,3 +32,18 @@ test('POST /api/createuser - should create a new user', async () => {
     expect(response.status).toBe(201);
     expect(response.body.email).toBe(user.email);
 });
+
+test('post api/createuser - wrong email information', async () => {
+    user.email = 'john'
+    const response = await request(app).post('/api/createuser').send(user);
+
+    expect(response.status).toBe(400);
+})
+
+test ('post api/createuser - wrong password information', async () => {
+    user.password = '666'
+    const response = await request(app).post('/api/createuser').send(user);
+
+    expect(response.status).toBe(400);
+})
+
