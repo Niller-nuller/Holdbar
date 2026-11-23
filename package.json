@@ -13,17 +13,9 @@
     "type": "git",
     "url": "https://github.com/Niller-nuller/Holdbar.git"
   },
-  "private": true,
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "express": "^5.3.0",
-    "mongoose": "^9.12.3",
-    "morgan": "^1.12.1",
-    "vitest": "^5.1.1"
-  },
   "devDependencies": {
-    "supertest": "^7.3.2"
-    "url": "git+https://github.com/Niller-nuller/Holdbar.git"
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.1"
   },
   "keywords": [],
   "type": "commonjs",
@@ -33,16 +25,12 @@
   "homepage": "https://github.com/Niller-nuller/Holdbar#readme",
   "dependencies": {
     "axios": "^1.21.1",
+    "bcryptjs": "^3.0.3",
     "body-parser": "^2.4.0",
     "dotenv": "^18.0.10",
-    "epxress": "^0.0.1-security",
     "express": "^5.3.0",
     "joi": "^18.3.2",
     "mongoose": "^9.12.3",
     "morgan": "^1.12.1"
-  },
-  "devDependencies": {
-    "supertest": "^7.3.2",
-    "vitest": "^5.1.1"
   }
 }
