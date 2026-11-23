@@ -25,3 +25,19 @@ test('GET /api/meals/:name should return dish not found', async () => {
        .get('/api/meals/thismealdoesnotexitsandifitdoesdeleteit');
    expect(response.status).toBe(404)
 });
+
+test('GET /api/meals/category/:category should return dishes in category', async () => {
+    const response = await request(app)
+        .get('/api/meals/category/Dessert');
+
+    expect(response.status).toBe(200);
+    expect(response.body.length).toBeGreaterThan(0);
+    expect(response.body.every((meal) => meal.mealCategory === 'Dessert')).toBe(true);
+});
+
+test('GET /api/meals/category/:category should return 404 when category is not found', async () => {
+    const response = await request(app)
+        .get('/api/meals/category/notacategory');
+
+    expect(response.status).toBe(404);
+});

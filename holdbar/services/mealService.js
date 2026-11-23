@@ -16,4 +16,16 @@ async function getMealsByName(name) {
     return matches;
 }
 
-module.exports = {getMeals, getMealsByName};
+async function getMealsByCategory(category) {
+    const matches = await mealRepo.getMealsByCategory(category);
+
+    if (matches.length === 0) {
+        const error = new Error(`No meals found in category "${category.trim()}"`);
+        error.statusCode = 404;
+        throw error;
+    }
+
+    return matches;
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory};
