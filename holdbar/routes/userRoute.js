@@ -6,6 +6,7 @@ const validateUser = require("../middelwares/validateUser");
 const router = express.Router();
 
 router.post('/createuser', validateUser, userController.createUser);
+router.post('/login', validateUser, userController.loginUser);
 
 
 

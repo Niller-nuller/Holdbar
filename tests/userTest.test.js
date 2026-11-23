@@ -21,28 +21,28 @@ afterAll(async () => {
     await mongoose.connection.close();
 });
 
-test('POST /api/createuser - should create a new user', async () => {
+test('POST /api/users/createuser - should create a new user', async () => {
     user.email = 'mark122@livemail.dk'
     user.password = 'password123'
 
     const response = await request(app)
-        .post('/api/createuser')
+        .post('/api/users/createuser')
         .send(user);
 
     expect(response.status).toBe(201);
     expect(response.body.email).toBe(user.email);
 });
 
-test('post api/createuser - wrong email information', async () => {
+test('post api/users/createuser - wrong email information', async () => {
     user.email = 'john'
-    const response = await request(app).post('/api/createuser').send(user);
+    const response = await request(app).post('/api/users/createuser').send(user);
 
     expect(response.status).toBe(400);
 })
 
-test ('post api/createuser - wrong password information', async () => {
+test ('post api/users/createuser - wrong password information', async () => {
     user.password = '666'
-    const response = await request(app).post('/api/createuser').send(user);
+    const response = await request(app).post('/api/users/createuser').send(user);
 
     expect(response.status).toBe(400);
 })
