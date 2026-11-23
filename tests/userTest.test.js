@@ -1,6 +1,6 @@
 import {afterAll, beforeAll, beforeEach, expect, test} from 'vitest';
 import request from 'supertest';
-import {app} from '../app.js';
+import {app} from '../holdbar/app.js';
 import mongoose from 'mongoose';
 
 const user = {
