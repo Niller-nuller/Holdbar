@@ -12,3 +12,16 @@ test('GET /api/meals returns all meals', async () => {
         .get('/api/meals');
     expect(response.status).toBe(200);
 });
+
+test('GET /api/meals/:name returns all dish containing letters or the name', async () => {
+   const response = await request(app)
+       .get("/api/meals/flan");
+
+   expect(response.status).toBe(200);
+});
+
+test('GET /api/meals/:name should return dish not found', async () => {
+   const response = await request(app)
+       .get('/api/meals/thismealdoesnotexitsandifitdoesdeleteit');
+   expect(response.status).toBe(404)
+});
