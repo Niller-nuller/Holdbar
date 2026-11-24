@@ -19,7 +19,7 @@ async function loginUser(req, res) {
     try {
         const user = await userService.loginUser(email, password);
         let options = {
-            maxAge: 20 * 60 * 1000, // 20 minutes
+            maxAge: 30 * 60 * 1000, // 30 minutes
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", //Fucking ændre mig når vi launcher :)
             sameSite: 'none'
@@ -33,7 +33,12 @@ async function loginUser(req, res) {
     res.end();
 }
 
+async function getMe(req, res) {
+return res.status(200).json(req.user);
+}
+
 module.exports = {
     createUser,
-    loginUser
+    loginUser,
+    getMe
 };

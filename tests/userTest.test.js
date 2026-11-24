@@ -2,6 +2,8 @@ import {afterAll, beforeAll, beforeEach, expect, test} from 'vitest';
 import request from 'supertest';
 import {app} from '../holdbar/app.js';
 import mongoose from 'mongoose';
+const  User = require('../holdbar/models/User');
+const jwt = require('jsonwebtoken');
 
 const user = {
     email: '',
@@ -47,3 +49,43 @@ test ('post api/users/createuser - wrong password information', async () => {
     expect(response.status).toBe(400);
 })
 
+test ('post api/users/login - should get session token', async () => {
+    user.email = 'john@gmail.com'
+    user.password = '66666666'
+
+    await request(app).post('/api/users/createuser').send(user);
+    const response = await request(app).post('/api/users/login').send(user);
+
+    expect(response.status).toBe(200);
+
+    const header = response.headers['set-cookie'];
+    expect(Array.isArray(header)).toBe(true);
+    expect(header[0]).toBeTypeOf('string');
+})
+
+test ('post api/users/login - correct session token', async () => {
+    user.email = 'john@gmail.com'
+    user.password = '66666666'
+
+    await request(app).post('/api/users/createuser').send(user);
+    const response = await request(app).post('/api/users/login').send(user);
+
+    const cookie = response.headers['set-cookie'];
+    const token = cookie[0].split(';')[0].split('=')[1];
+    const decoded = jwt.verify(token, process.env.SECRET_ACCESS_TOKEN);
+    const user2 = await User.findById(decoded.id);
+    expect(user2.email).toBe(user.email);})
+
+test ('get api/users/me - should return user from verify', async () => {
+    const agent = request.agent(app);
+    user.email = 'john@gmail.com'
+    user.password = '66666666'
+
+    await agent.post('/api/users/createuser').send(user);
+    await agent.post('/api/users/login').send(user);
+
+    const response = await agent.get('/api/users/me');
+    expect (response.status).toBe(200);
+    expect (response.body.email).toBe(user.email);
+    expect (response.body.password).toBeUndefined();
+})
