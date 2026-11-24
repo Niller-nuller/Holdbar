@@ -12,4 +12,19 @@ async function getMealsByName(name) {
     );
 }
 
-module.exports = {getMeals, getMealsByName};
+async function getMealsByCategory(category) {
+    const meals = await mealModel.fetchmeals();
+    const normalizedCategory = category.trim().toLowerCase();
+
+    return meals.filter((meal) =>
+        typeof meal.mealCategory === 'string'
+        && meal.mealCategory.toLowerCase() === normalizedCategory
+    );
+}
+
+async function getMealById(id) {
+    const meals = await mealModel.fetchMealById(id);
+    return meals[0];
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealById};

@@ -16,4 +16,28 @@ async function getMealsByName(name) {
     return matches;
 }
 
-module.exports = {getMeals, getMealsByName};
+async function getMealsByCategory(category) {
+    const matches = await mealRepo.getMealsByCategory(category);
+
+    if (matches.length === 0) {
+        const error = new Error(`No meals found in category "${category.trim()}"`);
+        error.statusCode = 404;
+        throw error;
+    }
+
+    return matches;
+}
+
+async function getMealDetails(id) {
+    const meal = await mealRepo.getMealById(id);
+
+    if (!meal) {
+        const error = new Error(`No meal found with ID "${id}"`);
+        error.statusCode = 404;
+        throw error;
+    }
+
+    return [meal];
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails};
