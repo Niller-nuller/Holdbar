@@ -21,7 +21,7 @@ async function loginUser(req, res) {
         let options = {
             maxAge: 20 * 60 * 1000, // 20 minutes
             httpOnly: true,
-            secure: true,
+            secure: process.env.NODE_ENV === "production", //Fucking ændre mig når vi launcher :)
             sameSite: 'none'
         };
         const token = user.generateToken();

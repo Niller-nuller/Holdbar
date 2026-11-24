@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-import jwt from 'jsonwebtoken';
+const jwt = require('jsonwebtoken');
 const SECRET_ACCESS_TOKEN = process.env.SECRET_ACCESS_TOKEN
 
 
