@@ -28,4 +28,16 @@ async function getMealsByCategory(category) {
     return matches;
 }
 
-module.exports = {getMeals, getMealsByName, getMealsByCategory};
+async function getMealDetails(id) {
+    const meal = await mealRepo.getMealById(id);
+
+    if (!meal) {
+        const error = new Error(`No meal found with ID "${id}"`);
+        error.statusCode = 404;
+        throw error;
+    }
+
+    return [meal];
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails};

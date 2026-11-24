@@ -22,4 +22,9 @@ async function getMealsByCategory(category) {
     );
 }
 
-module.exports = {getMeals, getMealsByName, getMealsByCategory};
+async function getMealById(id) {
+    const meals = await mealModel.fetchMealById(id);
+    return meals[0];
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealById};
