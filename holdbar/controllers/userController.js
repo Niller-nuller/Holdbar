@@ -13,6 +13,32 @@ async function createUser(req, res) {
         handleError(res, error);
     }
 }
+
+async function loginUser(req, res) {
+    const { email, password } = req.body;
+    try {
+        const user = await userService.loginUser(email, password);
+        let options = {
+            maxAge: 30 * 60 * 1000, // 30 minutes
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production", //Fucking ændre mig når vi launcher :)
+            sameSite: 'none'
+        };
+        const token = user.generateToken();
+        res.cookie('SessionID', token, options);
+        res.status(200).json({ status: 'success', message: 'Login successful' });
+    } catch (error) {
+        handleError(res, error);
+    }
+    res.end();
+}
+
+async function getMe(req, res) {
+return res.status(200).json(req.user);
+}
+
 module.exports = {
-    createUser
+    createUser,
+    loginUser,
+    getMe
 };

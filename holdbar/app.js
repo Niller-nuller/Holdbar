@@ -2,14 +2,16 @@ const express = require('express');
 const mongoose = require('mongoose');
 const morgan = require('morgan');
 require('dotenv').config();
-const fridgeRoutes = require('./routes/fridgeRoute.js')
+const userRoutes = require('./routes/userRoute.js')
 const mealRoutes = require('./routes/mealRoute.js')
+const cookieParser = require('cookie-parser');
 
 const app = express();
 app.use(morgan('dev'));
+app.use(cookieParser());
 app.use(express.json());
 app.use('/api/meals', mealRoutes);
-app.use('/api', fridgeRoutes);
+app.use('/api/users', userRoutes);
 
 
 

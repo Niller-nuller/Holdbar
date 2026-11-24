@@ -18,6 +18,22 @@ async function createUser (email, password) {
         throw createError(409, 'error email is already in use');
     }
 }
+async function loginUser (email, password) {
+    const user = await User.findOne({ email }).select('+password');
+    if (!user) {
+        throw createError(401, 'Invalid email or password');
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+        throw createError(401, 'Invalid email or password');
+    }
+    return user;
+}
+
+
+
 module.exports = {
-    createUser
+    createUser,
+    loginUser
 };
