@@ -1,4 +1,6 @@
 const tableBody = document.getElementById('mealsTableBody');
+const searchInput = document.getElementById('search');
+const searchButton = document.getElementById('searchBtn');
 
 async function fetchMeals(url = '/api/meals') {
     try {
@@ -54,5 +56,14 @@ function renderMeals(meals) {
         tableBody.appendChild(row);
     });
 }
+
+searchButton.addEventListener('click', () => {
+    const name = searchInput.value.trim();
+    if (name) {
+        fetchMeals(`/api/meals/${encodeURIComponent(name)}`);
+    } else {
+        fetchMeals();
+    }
+});
 
 fetchMeals();
