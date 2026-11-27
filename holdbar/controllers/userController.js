@@ -37,8 +37,28 @@ async function getMe(req, res) {
 return res.status(200).json(req.user);
 }
 
+async function logoutUser(req, res) {
+    try {
+        const authHeader = req.headers['cookie'];
+        if (!authHeader) {
+            return res.status(204).json({error: 'No auth header found.'});
+        }
+        const checkIfBlackListed = await userService.logoutUser(authHeader)
+        if (checkIfBlackListed) {
+            return res.status(204).json({error: 'No auth header found.'});
+        }
+        await userService.createBlacklist(authHeader)
+        res.setHeader('Clear-Site-Data', 'cookies')
+        res.status(200).json({ status: 'success', message: 'Logged out successfully' });
+    } catch (err) {
+        res.status(500).json({ status: 'error', message: 'Internal Server Error'});
+    }
+    res.end();
+}
+
 module.exports = {
     createUser,
     loginUser,
-    getMe
+    getMe,
+    logoutUser
 };

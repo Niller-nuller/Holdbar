@@ -1,6 +1,6 @@
 const User = require('../models/User');
 const bcrypt = require('bcryptjs');
-
+const blacklist = require("../models/blacklist");
 
 function createError(status, message) {
     const error = new Error(message);
@@ -30,10 +30,22 @@ async function loginUser (email, password) {
     }
     return user;
 }
-
+async function logoutUser (authHeader){
+    const cookie = authHeader.split('=')[1];
+    const accessToken = cookie.split(';')[0];
+    return await blacklist.findOne({ token: accessToken});
+}
+async function createBlacklist (authHeader) {
+    const cookie = authHeader.split('=')[1];
+    const accessToken = cookie.split(';')[0];
+    const newBlackList = new blacklist({token: accessToken,});
+    await newBlackList.save();
+}
 
 
 module.exports = {
     createUser,
-    loginUser
+    loginUser,
+    logoutUser,
+    createBlacklist
 };
