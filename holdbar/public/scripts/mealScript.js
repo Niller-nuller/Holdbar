@@ -24,16 +24,29 @@ function renderMeals(meals) {
 
     meals.forEach(meal => {
         const row = document.createElement('tr');
+        const mealUrl = `/meal/${meal.mealId}`;
+
         const nameCell = document.createElement('td');
-        nameCell.textContent = meal.mealName;
-        const imageCell = document.createElement('img');
-        imageCell.src = meal.mealImage;
-        imageCell.alt = meal.mealName;
-        imageCell.style.maxWidth = '100px';
-        imageCell.style.maxHeight = '100px';
+        const nameLink = document.createElement('a');
+        nameLink.href = mealUrl;
+        nameLink.textContent = meal.mealName;
+        nameCell.appendChild(nameLink);
+
+        const imageCell = document.createElement('td');
+        const imageLink = document.createElement('a');
+        imageLink.href = mealUrl;
+        const img = document.createElement('img');
+        img.src = meal.mealImage;
+        img.alt = meal.mealName;
+        img.style.maxWidth = '100px';
+        img.style.maxHeight = '100px';
+        imageLink.appendChild(img);
+        imageCell.appendChild(imageLink);
+
         const ingredientsCell = document.createElement('td');
         ingredientsCell.textContent = meal.mealIngredients.map(mealIngredients => `${mealIngredients.name} ${mealIngredients.measure}`.trim())
             .join(', ');
+
         const categoryCell = document.createElement('td');
         categoryCell.textContent = meal.mealCategory;
 

@@ -12,9 +12,26 @@ app.use(morgan('dev'));
 app.use(cookieParser());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
+
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'html', 'index.html'));
+})
+app.get('/newUser', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'html', 'opretBruger.html'));
+})
 app.get('/meals', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'meals.html'));
 });
+app.get('/frontPage', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'html', 'frontPage.html'));
+})
+app.get('/frigde', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'html', 'frigdePage.html'));
+})
+app.get('/meal/:id', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'html', 'thisMeal.html'));
+})
+
 app.use('/api/meals', mealRoutes);
 app.use('/api/users', userRoutes);
 
