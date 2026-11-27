@@ -4,7 +4,7 @@ import {app} from '../holdbar/app.js';
 import mongoose from 'mongoose';
 const  User = require('../holdbar/models/User');
 const jwt = require('jsonwebtoken');
-
+const blacklist = require('../holdbar/models/blacklist');
 const user = {
     email: '',
     password: ''
@@ -88,4 +88,33 @@ test ('get api/users/me - should return user from verify', async () => {
     expect (response.status).toBe(200);
     expect (response.body.email).toBe(user.email);
     expect (response.body.password).toBeUndefined();
+})
+test ('get api/users/logout - should fail as no login has happened', async () => {
+    const response = await request(app).post('/api/users/logout');
+    expect(response.status).toBe(204);
+})
+
+
+test ('get api/users/logout - should blackList token', async () => {
+    const agent = request.agent(app);
+    user.email = 'john@gmail.com'
+    user.password = '66666666'
+
+    await agent.post('/api/users/createuser').send(user);
+    const login = await agent.post('/api/users/login').send(user);
+
+    const cookie = login.headers['set-cookie'].map((c) => c.split(';')[0]);
+
+    const token = cookie[0].split('=').slice(1).join('=')
+
+    expect(await blacklist.findOne({ token})).toBeNull();
+
+    const response = await agent.post('/api/users/logout');
+
+    expect(response.status).toBe(200);
+    expect(response.headers['clear-site-data']).toBe('cookies')
+
+    const entry = await blacklist.findOne({ token: token})
+    expect(entry).not.toBeNull();
+    expect(entry.token).toBe(token);
 })

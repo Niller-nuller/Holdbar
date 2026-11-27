@@ -9,6 +9,7 @@ const router = express.Router();
 router.post('/createuser', validateUser, userController.createUser);
 router.post('/login', validateUser, userController.loginUser);
 router.get('/me', Verify, userController.getMe);
+router.post('/logout', userController.logoutUser)
 
 
 

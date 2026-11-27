@@ -1,6 +1,6 @@
 const User = require( '../models/User.js');
 const jwt = require('jsonwebtoken');
-const {response} = require("express");
+const blackList = require("../models/blacklist");
 
 
 async function verify(req, res, next) {
@@ -9,6 +9,9 @@ async function verify(req, res, next) {
 
         if (!authHeader) return res.sendStatus(401); // if there is no cookie from request header, send an unauthorized response.
         const cookie = authHeader.split("=")[1]; // If there is, split the cookie string to get the actual jwt
+        const accessToken = cookie.split(";")[0];
+        const checkIfBlacklisted = await blackList.findOne({ token: accessToken})
+        if (checkIfBlacklisted) return res.sendStatus(401).json({ message: "This session has expired. Please relogin"});
 
         // Verify using jwt to see if token has been tampered with or if it has expired.
         // that's like checking the integrity of the cookie
