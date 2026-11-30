@@ -1,14 +1,14 @@
 const express = require('express');
+const verify = require("../middelwares/verify");
 const itemController = require('../controllers/itemController');
-
-
 
 const router = express.Router();
 
-router.post('/item', itemController.createItem);
-router.get('/item', itemController.getAllItems);
+router.use(verify); // every route below requires a logged-in user
 
-
-
+router.post('/', itemController.createItem);
+router.get('/', itemController.getItems);
+router.get('/:id', itemController.getItem);
+router.delete('/:id', itemController.deleteItem);
 
 module.exports = router;

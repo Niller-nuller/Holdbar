@@ -1,4 +1,4 @@
-const item = require('../models/item')
+const Item = require('../models/item');
 
 function createError(status, message) {
     const error = new Error(message);
@@ -6,29 +6,47 @@ function createError(status, message) {
     return error;
 }
 
-
-async function create(name, expirationDate) {
+async function create(userId, name, expirationDate) {
     try {
-        const newItem = new item({ name, expirationDate });
-        await newItem.save();
-        return newItem;
+        return await Item.create({ name, expirationDate, owner: userId });
     } catch (error) {
         if (error.name === 'ValidationError') {
             throw createError(400, error.message);
         }
-       createError(500, 'failed to create item');
+        throw createError(500, 'Failed to create item');
     }
 }
 
-async function AllItems(req, res) {
+async function getAllForUser(userId) {
     try {
-        return await item.find();
+        return await Item.find({ owner: userId }).sort({ expirationDate: 1 });
     } catch (error) {
-        throw createError(500, 'failed to get items');
+        throw createError(500, 'Failed to fetch items');
     }
 }
 
-module.exports = {
-    create,
-    AllItems,
+async function getOne(userId, itemId) {
+    try {
+        const item = await Item.findOne({ _id: itemId, owner: userId });
+        if (!item) throw createError(404, 'Item not found');
+        return item;
+    } catch (error) {
+        if (error.status) throw error;
+        if (error.name === 'CastError') throw createError(404, 'Item not found');
+        throw createError(500, 'Failed to fetch item');
+    }
 }
+
+async function remove(userId, itemId) {
+    try {
+        const item = await Item.findOneAndDelete({ _id: itemId, owner: userId });
+        if (!item) throw createError(404, 'Item not found');
+        return item;
+    } catch (error) {
+        if (error.status) throw error;
+        if (error.name === 'CastError') throw createError(404, 'Item not found');
+        throw createError(500, 'Failed to delete item');
+    }
+}
+
+module.exports = { create, getAllForUser, getOne, remove };
