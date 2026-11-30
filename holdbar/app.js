@@ -5,6 +5,7 @@ const path = require('path');
 require('dotenv').config();
 const userRoutes = require('./routes/userRoute.js')
 const mealRoutes = require('./routes/mealRoute.js')
+const itemRoutes = require('./routes/itemRoutes.js')
 const cookieParser = require('cookie-parser');
 
 const app = express();
@@ -34,6 +35,7 @@ app.get('/meal/:id', (req, res) => {
 
 app.use('/api/meals', mealRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/items', itemRoutes);
 
 
 
