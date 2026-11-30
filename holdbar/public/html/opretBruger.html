@@ -6,22 +6,19 @@
     <link rel="stylesheet" href="../stylesheet.css">
 </head>
 <body>
-<form>
+<form id="createUserForm">
     <div>
-        <label for="userName">Username:</label>
-        <input type="text" id="userName" name="userName" required>
-
         <label for="email">Email:</label>
         <input type="email" id="email" name="email" required>
 
         <label for="password">Password:</label>
         <input type="password" id="password" name="password" required>
 
-        <buton type="submit">Opret bruger</buton>
+        <button type="submit">Opret bruger</button>
     </div>
-
-
 </form>
-
+<p id="message"></p>
+<script src="../scripts/createUserScript.js"></script>
 </body>
+
 </html>
