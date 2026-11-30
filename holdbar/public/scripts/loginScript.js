@@ -19,6 +19,10 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
         await setMessage('Server connection interrupted')
     }
 });
+document.getElementById('loginForm').addEventListener('click', async () => {
+
+   window.location.href = '/newUser';
+});
 
 async function setMessage(messageToDisplay){
     const message = document.getElementById('message');
