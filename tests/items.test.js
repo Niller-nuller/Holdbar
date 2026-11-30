@@ -5,13 +5,13 @@ import mongoose from "mongoose";
 const User = require("../holdbar/models/User");
 const Item = require("../holdbar/models/Item");
 
-const userA = { email: 'item@example.com', password: 'password123' };
-const userB = { email: 'item2@example.com', password: 'password456' };
+const Moriarty = { email: 'item@example.com', password: 'password123' };
+const Holmes = { email: 'item2@example.com', password: 'password456' };
 
 async function cleanup() {
-    const users = await User.find({ email: { $in: [userA.email, userB.email] } });
+    const users = await User.find({ email: { $in: [Moriarty.email, Holmes.email] } });
     await Item.deleteMany({ owner: { $in: users.map(user => user._id) } });
-    await User.deleteMany({ email: { $in: [userA.email, userB.email] } });
+    await User.deleteMany({ email: { $in: [Moriarty.email, Holmes.email] } });
 }
 
 async function loginAgent(user) {
@@ -34,8 +34,8 @@ afterAll(async () => {
 })
 
 test('POST /api/items - should create an item owned by the logged in user', async () => {
-    const agent = await loginAgent(userA);
-    const dbUser = await User.findOne({ email: userA.email });
+    const agent = await loginAgent(Moriarty);
+    const dbUser = await User.findOne({ email: Moriarty.email });
 
     const response = await agent
     .post('/api/items')
@@ -47,10 +47,10 @@ test('POST /api/items - should create an item owned by the logged in user', asyn
 })
 
 test('POST /api/items - should ignore owner sent in the body', async () => {
-    const agent = await loginAgent(userA);
-    await loginAgent(userB);
-    const dbA = await User.findOne({ email: userA.email });
-    const dbB = await User.findOne({ email: userB.email });
+    const agent = await loginAgent(Moriarty);
+    await loginAgent(Holmes);
+    const dbA = await User.findOne({ email: Moriarty.email });
+    const dbB = await User.findOne({ email: Holmes.email });
 
     const response = await agent
         .post('/api/items')
@@ -61,7 +61,7 @@ test('POST /api/items - should ignore owner sent in the body', async () => {
 })
 
 test('POST /api/items - should fail without a name', async () => {
-    const agent = await loginAgent(userA);
+    const agent = await loginAgent(Moriarty);
     const response = await agent.post('/api/items').send({ expirationDate: '2026-12-15' });
 
     expect(response.status).toBe(400);
@@ -74,8 +74,8 @@ test('POST /api/items - should fail when not logged in', async () => {
 });
 
 test('GET /api/items - should return my items, sorted by expiration', async () => {
-    const agentA = await loginAgent(userA);
-    const agentB = await loginAgent(userB);
+    const agentA = await loginAgent(Moriarty);
+    const agentB = await loginAgent(Holmes);
 
     await agentA.post('/api/items').send({ name: 'late', expirationDate: '2026-12-15' });
     await agentA.post('/api/items').send({ name: 'soon', expirationDate: '2024-12-15' });
@@ -88,7 +88,7 @@ test('GET /api/items - should return my items, sorted by expiration', async () =
 })
 
 test('GET /api/items/:id - should return my item', async () => {
-    const agent = await loginAgent(userA);
+    const agent = await loginAgent(Moriarty);
     const created = await agent.post('/api/items').send({ name: 'mælk' });
 
     const response = await agent.get(`/api/items/${created.body._id}`);
@@ -98,8 +98,8 @@ test('GET /api/items/:id - should return my item', async () => {
 });
 
 test('GET /api/items/:id - should return 404 for another users item', async () => {
-    const agentA = await loginAgent(userA);
-    const agentB = await loginAgent(userB);
+    const agentA = await loginAgent(Moriarty);
+    const agentB = await loginAgent(Holmes);
     const created = await agentA.post('/api/items').send({ name: 'secret' });
 
     const response = await agentB.get(`/api/items/${created.body._id}`);
@@ -108,7 +108,7 @@ test('GET /api/items/:id - should return 404 for another users item', async () =
 });
 
 test('DELETE /api/items/:id - should delete my item', async () => {
-    const agent = await loginAgent(userA);
+    const agent = await loginAgent(Moriarty);
     const created = await agent.post('/api/items').send({ name: 'mælk' });
 
     const response = await agent.delete(`/api/items/${created.body._id}`);
@@ -118,8 +118,8 @@ test('DELETE /api/items/:id - should delete my item', async () => {
 });
 
 test('DELETE /api/items/:id - should not delete another users item', async () => {
-    const agentA = await loginAgent(userA);
-    const agentB = await loginAgent(userB);
+    const agentA = await loginAgent(Moriarty);
+    const agentB = await loginAgent(Holmes);
     const created = await agentA.post('/api/items').send({ name: 'secret' });
 
     const response = await agentB.delete(`/api/items/${created.body._id}`);
@@ -129,7 +129,7 @@ test('DELETE /api/items/:id - should not delete another users item', async () =>
 });
 
 test('GET /api/items - should fail after logout (blacklisted token)', async () => {
-    const agent = await loginAgent(userA);
+    const agent = await loginAgent(Moriarty);
     await agent.post('/api/users/logout');
 
     const response = await agent.get('/api/items');
