@@ -1,4 +1,4 @@
-const Item = require('../models/item');
+const Item = require('../models/Item');
 
 function createError(status, message) {
     const error = new Error(message);
