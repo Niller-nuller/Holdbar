@@ -35,6 +35,7 @@ async function getOne(userId, itemId) {
         if (error.name === 'CastError') throw createError(404, 'Item not found');
         throw createError(500, 'Failed to fetch item');
     }
+
 }
 
 async function remove(userId, itemId) {

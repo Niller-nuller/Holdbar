@@ -8,7 +8,7 @@ function handleError(res, error) {
 async function createItem(req, res) {
     try {
         const { name, expirationDate } = req.body;
-        const item = await itemService.create(req.user.id, name, expirationDate);
+        const item = await itemService.create(req.user._id, name, expirationDate);
         res.status(201).json(item);
     } catch (err) {
         handleError(res, err);
@@ -17,7 +17,7 @@ async function createItem(req, res) {
 
 async function getItems(req, res) {
     try {
-        const items = await itemService.getAllForUser(req.user.id);
+        const items = await itemService.getAllForUser(req.user._id);
         res.status(200).json(items);
     } catch (err) {
         handleError(res, err);
@@ -26,7 +26,7 @@ async function getItems(req, res) {
 
 async function getItem(req, res) {
     try {
-        const item = await itemService.getOne(req.user.id, req.params.id);
+        const item = await itemService.getOne(req.user._id, req.params.id);
         res.status(200).json(item);
     } catch (err) {
         handleError(res, err);
@@ -35,7 +35,7 @@ async function getItem(req, res) {
 
 async function deleteItem(req, res) {
     try {
-        await itemService.remove(req.user.id, req.params.id);
+        await itemService.remove(req.user._id, req.params.id);
         res.status(204).send();
     } catch (err) {
         handleError(res, err);
