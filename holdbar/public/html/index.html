@@ -6,20 +6,21 @@
     <link rel="stylesheet" href="../stylesheet.css">
 </head>
 <body>
-<form>
+<form id="loginForm">
     <div>
-        <label for="userName">Username:</label>
-        <input type="text" id="userName" name="userName" required>
+        <label for="email">email:</label>
+        <input type="text" id="email" name="email" required>
 
         <label for="password">Password:</label>
         <input type="password" id="password" name="password" required>
 
         <button type="submit">Login</button>
-        <buton type="button">Opret bruger</buton>
+        <button type="button">Opret bruger</button>
     </div>
 
-
 </form>
-
+<p id="message"></p>
+<script src="../scripts/loginScript.js"></script>
+<script src="../scripts/headerScript.js"></script>
 </body>
 </html>
