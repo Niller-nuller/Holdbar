@@ -14,7 +14,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             await setMessage(data.message)
             return;
         }
-        window.location.href = '../html/frontPage.html';
+        window.location.href = '/frontPage';
     } catch(error){
         await setMessage('Server connection interrupted')
     }
