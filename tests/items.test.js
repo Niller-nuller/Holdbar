@@ -54,7 +54,7 @@ test('POST /api/items - should ignore owner sent in the body', async () => {
 
     const response = await agent
         .post('/api/items')
-        .send({ name: 'mælk', owner: dbB._id });
+        .send({ name: 'mælk', expirationDate: '2026-12-15', owner: dbB._id });
 
     expect(response.status).toBe(201);
     expect(response.body.owner).toBe(dbA._id.toString());
@@ -68,7 +68,7 @@ test('POST /api/items - should fail without a name', async () => {
 })
 
 test('POST /api/items - should fail when not logged in', async () => {
-    const response = await request(app).post('/api/items').send({ name: 'mælk' });
+    const response = await request(app).post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
 
     expect(response.status).toBe(401);
 });
@@ -89,7 +89,7 @@ test('GET /api/items - should return my items, sorted by expiration', async () =
 
 test('GET /api/items/:id - should return my item', async () => {
     const agent = await loginAgent(Moriarty);
-    const created = await agent.post('/api/items').send({ name: 'mælk' });
+    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
 
     const response = await agent.get(`/api/items/${created.body._id}`);
 
@@ -109,7 +109,7 @@ test('GET /api/items/:id - should return 404 for another users item', async () =
 
 test('DELETE /api/items/:id - should delete my item', async () => {
     const agent = await loginAgent(Moriarty);
-    const created = await agent.post('/api/items').send({ name: 'mælk' });
+    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
 
     const response = await agent.delete(`/api/items/${created.body._id}`);
 
@@ -120,7 +120,7 @@ test('DELETE /api/items/:id - should delete my item', async () => {
 test('DELETE /api/items/:id - should not delete another users item', async () => {
     const agentA = await loginAgent(Moriarty);
     const agentB = await loginAgent(Holmes);
-    const created = await agentA.post('/api/items').send({ name: 'secret' });
+    const created = await agentA.post('/api/items').send({ name: 'secret', expirationDate: '2026-12-15' });
 
     const response = await agentB.delete(`/api/items/${created.body._id}`);
 
