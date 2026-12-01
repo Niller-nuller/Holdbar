@@ -136,3 +136,37 @@ test('GET /api/items - should fail after logout (blacklisted token)', async () =
 
     expect(response.status).toBe(401);
 });
+
+test('PATCH /api/items/:id - should update my item', async () => {
+    const agent = await loginAgent(Moriarty);
+    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
+
+    const response = await agent.patch(`/api/items/${created.body._id}`).send({ name: 'updated mælk' });
+
+    expect(response.status).toBe(200);
+    expect(response.body.name).toBe('updated mælk');
+})
+
+test('PATCH /api/items/:id - should not update another users item', async () => {
+    const agentA = await loginAgent(Moriarty);
+    const agentB = await loginAgent(Holmes);
+    const created = await agentA.post('/api/items').send({ name: 'secret', expirationDate: '2026-12-15' });
+
+    const response = await agentB.patch(`/api/items/${created.body._id}`).send({ name: 'hacked mælk' });
+
+    expect(response.status).toBe(404);
+    const item = await Item.findById(created.body._id);
+    expect(item.name).toBe('secret');
+})
+
+test('PATCH /api/items/:id - should fail with invalid data', async () => {
+    const agent = await loginAgent(Moriarty);
+    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
+
+    const response = await agent.patch(`/api/items/${created.body._id}`).send({ expirationDate: 'invalid-date' });
+
+    expect(response.status).toBe(404);
+    const item = await Item.findById(created.body._id);
+    expect(item.expirationDate.toISOString().startsWith('2026-12-15')).toBe(true);
+
+})

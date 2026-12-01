@@ -41,5 +41,14 @@ async function deleteItem(req, res) {
         handleError(res, err);
     }
 }
+async function updateItem(req, res) {
+    try {
+        const { name, expirationDate } = req.body;
+        const item = await itemService.update(req.user._id, req.params.id, { name, expirationDate });
+        res.status(200).json(item);
+    } catch (err) {
+        handleError(res, err);
+    }
+}
 
-module.exports = { createItem, getItems, getItem, deleteItem };
+module.exports = { createItem, getItems, getItem, deleteItem, updateItem };
