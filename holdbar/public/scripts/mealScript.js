@@ -1,6 +1,8 @@
 const tableBody = document.getElementById('mealsTableBody');
 const searchInput = document.getElementById('search');
 const searchButton = document.getElementById('searchBtn');
+const categoryButton = document.getElementById('categoryBtn');
+const categoryMenu = document.getElementById('category-list');
 
 async function fetchMeals(url = '/api/meals') {
     try {
@@ -9,6 +11,9 @@ async function fetchMeals(url = '/api/meals') {
             throw new Error(`HTTP error! status`);
         }
         const meals = await response.json();
+        if (url === '/api/meals' && categoryMenu.children.length === 0) {
+            buildCategoryMenu(meals);
+        }
         renderMeals(meals);
     } catch (error){
         console.error('Cannot fetch meals:', error);
@@ -65,5 +70,40 @@ searchButton.addEventListener('click', () => {
         fetchMeals();
     }
 });
+
+function buildCategoryMenu(meals) {
+    const categories = [...new Set(meals.map(m => m.mealCategory).filter(Boolean))].sort();
+
+    addCategoryItem('Alle', () => {
+        categoryButton.textContent = 'Kategori';
+        fetchMeals();
+    });
+
+    categories.forEach(category => {
+        addCategoryItem(category, () => {
+            categoryButton.textContent = `${category}`;
+            fetchMeals(`/api/meals/category/${encodeURIComponent(category)}`);
+        });
+    });
+}
+
+function addCategoryItem(text, onSelect) {
+    const li = document.createElement('li');
+    li.textContent = text;
+    li.addEventListener('click', () => {
+        onSelect();
+        categoryMenu.hidden = true;
+    });
+    categoryMenu.appendChild(li);
+}
+
+categoryButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    categoryMenu.hidden = !categoryMenu.hidden;
+});
+
+document.addEventListener('click', (event) => {
+    categoryMenu.hidden = true;
+})
 
 fetchMeals();
