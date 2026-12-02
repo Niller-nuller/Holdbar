@@ -50,4 +50,21 @@ async function remove(userId, itemId) {
     }
 }
 
-module.exports = { create, getAllForUser, getOne, remove };
+async function update(userId, itemId, updates) {
+    try{
+        const allowed = {};
+        if (updates.name !== undefined) allowed.name = updates.name;
+        if (updates.expirationDate !== undefined) allowed.expirationDate = updates.expirationDate;
+
+        const item = await Item.findOneAndUpdate({ _id: itemId, owner: userId }, allowed, { new: true, runValidators: true });
+        if (!item) throw createError(404, 'Item not found');
+        return item;
+    } catch (error) {
+        if (error.status) throw error;
+        if (error.name === 'CastError') throw createError(404, 'Item not found');
+        if (error.name === 'ValidationError') throw createError(400, error.message);
+        throw createError(500, 'Failed to update item');
+    }
+}
+
+module.exports = { create, getAllForUser, getOne, remove, update };
