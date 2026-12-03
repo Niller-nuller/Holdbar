@@ -22,7 +22,7 @@ async function loginUser(req, res) {
             maxAge: 30 * 60 * 1000, // 30 minutes
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", //Fucking ændre mig når vi launcher :)
-            sameSite: 'none'
+            sameSite: 'lax'
         };
         const token = user.generateToken();
         res.cookie('SessionID', token, options);
@@ -39,14 +39,17 @@ return res.status(200).json(req.user);
 
 async function logoutUser(req, res) {
     try {
-        const authHeader = req.headers['cookie'];
-        if (!authHeader) {
-            return res.status(204).json({error: 'No auth header found.'});
+        const token = req.cookies?.SessionID;
+        if(!token) {
+            return res.status(400).jso({error: 'No session found'});
         }
-        const checkIfBlackListed = await userService.logoutUser(authHeader)
-        if (checkIfBlackListed) {
-            return res.status(204).json({error: 'No auth header found.'});
+
+        const alreadyBlackListed = await userService.logoutUser(token);
+        if(alreadyBlackListed) {
+            res.clearCookie('SessionID');
+            return res.status(400).json({error: 'Session already ended'});
         }
+
         await userService.createBlacklist(authHeader)
         res.setHeader('Clear-Site-Data', 'cookies')
         res.status(200).json({ status: 'success', message: 'Logged out successfully' });

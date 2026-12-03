@@ -7,11 +7,13 @@ const userRoutes = require('./routes/userRoute.js')
 const mealRoutes = require('./routes/mealRoute.js')
 const itemRoutes = require('./routes/itemRoutes.js')
 const cookieParser = require('cookie-parser');
+const verify = require('./middelwares/verify.js')
 
 const app = express();
 app.use(morgan('dev'));
 app.use(cookieParser());
 app.use(express.json());
+app.use('/html', (req, res) => res.redirect('/'))
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
@@ -20,16 +22,17 @@ app.get('/', (req, res) => {
 app.get('/newUser', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'opretBruger.html'));
 })
-app.get('/meals', (req, res) => {
+
+app.get('/meals', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'meals.html'));
 });
-app.get('/frontPage', (req, res) => {
+app.get('/frontPage', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'frontPage.html'));
 })
-app.get('/frigde', (req, res) => {
+app.get('/frigde', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'frigdePage.html'));
 })
-app.get('/meal/:id', (req, res) => {
+app.get('/meal/:id', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'thisMeal.html'));
 })
 
