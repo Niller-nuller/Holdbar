@@ -7,8 +7,8 @@ function handleError(res, error) {
 
 async function createItem(req, res) {
     try {
-        const { name, expirationDate } = req.body;
-        const item = await itemService.create(req.user._id, name, expirationDate);
+        const { name, amount, expirationDate } = req.body;
+        const item = await itemService.create(req.user._id, name, amount, expirationDate);
         res.status(201).json(item);
     } catch (err) {
         handleError(res, err);
