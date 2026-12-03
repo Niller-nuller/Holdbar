@@ -32,6 +32,60 @@ footer nav a.active {
     font-weight: bold;
 }
 
+footer .settings {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+footer .cog-button {
+    background: none;
+    border: none;
+    color: #e8f5e9;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+}
+
+footer .cog-button:hover {
+    background: #1b5e20;
+}
+
+footer .settings-menu {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: 0.8rem;
+    background: white;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    overflow: hidden;
+}
+
+footer .settings-menu[hidden] {
+    display: none;
+}
+
+footer .settings-menu button {
+    display: block;
+    width: 100%;
+    padding: 0.7rem 1.5rem;
+    border: none;
+    background: white;
+    color: #c62828;
+    font-size: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+footer .settings-menu button:hover {
+    background: #ffebee;
+}
+
 body {
     padding-bottom: 4rem;
 }

@@ -18,5 +18,43 @@ links.forEach(link => {
     nav.appendChild(a);
 });
 
-footer.appendChild(nav);
+const settings = document.createElement('div');
+settings.className = 'settings';
+
+const cogButton = document.createElement('button');
+cogButton.type = 'button';
+cogButton.className = 'cog-button';
+cogButton.textContent = '⚙';
+cogButton.setAttribute('aria-label', 'Indstillinger');
+
+const menu = document.createElement('div');
+menu.className = 'settings-menu';
+menu.hidden = true;
+
+const logoutButton = document.createElement('button');
+logoutButton.type = 'button';
+logoutButton.textContent = 'Logout';
+
+logoutButton.addEventListener('click', async () => {
+    try {
+        await fetch('/api/users/logout', {method: 'POST'});
+    } catch (error) {
+        console.error('Logout failed', error);
+    }
+    window.location.href = '/';
+});
+
+cogButton.addEventListener('click', (event) => {
+    event.stopPropagation();
+    menu.hidden = !menu.hidden;
+});
+
+document.addEventListener('click', () => {
+    menu.hidden = true;
+})
+
+menu.appendChild(logoutButton);
+settings.append(cogButton, menu);
+
+footer.append(nav, settings);
 document.body.prepend(footer);
