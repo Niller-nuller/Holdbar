@@ -39,7 +39,7 @@ test('POST /api/items - should create an item owned by the logged in user', asyn
 
     const response = await agent
     .post('/api/items')
-    .send({ name: 'mælk', expirationDate: '2026-12-15' });
+    .send({ name: 'mælk',amount: '1', expirationDate: '2026-12-15' });
 
     expect(response.status).toBe(201);
     expect(response.body.name).toBe('mælk');
@@ -54,7 +54,7 @@ test('POST /api/items - should ignore owner sent in the body', async () => {
 
     const response = await agent
         .post('/api/items')
-        .send({ name: 'mælk', expirationDate: '2026-12-15', owner: dbB._id });
+        .send({ name: 'mælk', amount: '1', expirationDate: '2026-12-15', owner: dbB._id });
 
     expect(response.status).toBe(201);
     expect(response.body.owner).toBe(dbA._id.toString());
@@ -77,9 +77,9 @@ test('GET /api/items - should return my items, sorted by expiration', async () =
     const agentA = await loginAgent(Moriarty);
     const agentB = await loginAgent(Holmes);
 
-    await agentA.post('/api/items').send({ name: 'late', expirationDate: '2026-12-15' });
-    await agentA.post('/api/items').send({ name: 'soon', expirationDate: '2024-12-15' });
-    await agentB.post('/api/items').send({ name: 'not mine', expirationDate: '2025-12-15' });
+    await agentA.post('/api/items').send({ name: 'late', amount: '1', expirationDate: '2026-12-15' });
+    await agentA.post('/api/items').send({ name: 'soon', amount: '1', expirationDate: '2024-12-15' });
+    await agentB.post('/api/items').send({ name: 'not mine', amount: '1', expirationDate: '2025-12-15' });
 
     const response = await agentA.get('/api/items');
 
@@ -89,7 +89,7 @@ test('GET /api/items - should return my items, sorted by expiration', async () =
 
 test('GET /api/items/:id - should return my item', async () => {
     const agent = await loginAgent(Moriarty);
-    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
+    const created = await agent.post('/api/items').send({ name: 'mælk', amount: '1', expirationDate: '2026-12-15' });
 
     const response = await agent.get(`/api/items/${created.body._id}`);
 
@@ -109,7 +109,7 @@ test('GET /api/items/:id - should return 404 for another users item', async () =
 
 test('DELETE /api/items/:id - should delete my item', async () => {
     const agent = await loginAgent(Moriarty);
-    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
+    const created = await agent.post('/api/items').send({ name: 'mælk', amount: '1', expirationDate: '2026-12-15' });
 
     const response = await agent.delete(`/api/items/${created.body._id}`);
 
@@ -120,7 +120,7 @@ test('DELETE /api/items/:id - should delete my item', async () => {
 test('DELETE /api/items/:id - should not delete another users item', async () => {
     const agentA = await loginAgent(Moriarty);
     const agentB = await loginAgent(Holmes);
-    const created = await agentA.post('/api/items').send({ name: 'secret', expirationDate: '2026-12-15' });
+    const created = await agentA.post('/api/items').send({ name: 'secret', amount: '1', expirationDate: '2026-12-15' });
 
     const response = await agentB.delete(`/api/items/${created.body._id}`);
 
@@ -139,7 +139,7 @@ test('GET /api/items - should fail after logout (blacklisted token)', async () =
 
 test('PATCH /api/items/:id - should update my item', async () => {
     const agent = await loginAgent(Moriarty);
-    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
+    const created = await agent.post('/api/items').send({ name: 'mælk', amount: '1', expirationDate: '2026-12-15' });
 
     const response = await agent.patch(`/api/items/${created.body._id}`).send({ name: 'updated mælk' });
 
@@ -150,7 +150,7 @@ test('PATCH /api/items/:id - should update my item', async () => {
 test('PATCH /api/items/:id - should not update another users item', async () => {
     const agentA = await loginAgent(Moriarty);
     const agentB = await loginAgent(Holmes);
-    const created = await agentA.post('/api/items').send({ name: 'secret', expirationDate: '2026-12-15' });
+    const created = await agentA.post('/api/items').send({ name: 'secret', amount: '1', expirationDate: '2026-12-15' });
 
     const response = await agentB.patch(`/api/items/${created.body._id}`).send({ name: 'hacked mælk' });
 
@@ -161,7 +161,7 @@ test('PATCH /api/items/:id - should not update another users item', async () => 
 
 test('PATCH /api/items/:id - should fail with invalid data', async () => {
     const agent = await loginAgent(Moriarty);
-    const created = await agent.post('/api/items').send({ name: 'mælk', expirationDate: '2026-12-15' });
+    const created = await agent.post('/api/items').send({ name: 'mælk', amount: '1', expirationDate: '2026-12-15' });
 
     const response = await agent.patch(`/api/items/${created.body._id}`).send({ expirationDate: 'invalid-date' });
 

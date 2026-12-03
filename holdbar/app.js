@@ -24,7 +24,6 @@ app.get('/newUser', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'opretBruger.html'));
 })
 
-
 app.get('/meals', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'meals.html'));
 });
