@@ -1,0 +1,136 @@
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #2e7d32;
+    border-top: 4px solid #1b5e20;
+    box-shadow: 0 -4px 12px rgba(46, 125, 50, 0.2);
+}
+
+footer nav {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1rem;
+}
+
+footer nav a {
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    color: #e8f5e9;
+    text-decoration: none;
+}
+
+footer nav a:hover {
+    background: #1b5e20;
+}
+
+footer nav a.active {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-weight: bold;
+}
+
+body {
+    padding-bottom: 4rem;
+}
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5e9;
+    font-family: Arial, sans-serif;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 360px;
+    padding: 2rem;
+    background: white;
+    border: 1px solid #a5d6a7;
+    border-top: 6px solid #2e7d32;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.15);
+}
+
+.auth-box h1 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    color: #2e7d32;
+}
+
+.auth-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-box label {
+    margin-bottom: 0.3rem;
+    font-weight: bold;
+    color: #1b5e20;
+}
+
+.auth-box input {
+    margin-bottom: 1rem;
+    padding: 0.7rem;
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.auth-box input:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+}
+
+.auth-box .buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.auth-box button {
+    width: 40%;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background: #2e7d32;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.auth-box button:hover {
+    background: #1b5e20;
+}
+
+.auth-box button.secondary {
+    background: white;
+    color: #2e7d32;
+    border: 2px solid #2e7d32;
+}
+
+.auth-box button.secondary:hover {
+    background: #e8f5e9;
+}
+
+.auth-box #message {
+    min-height: 1.2rem;
+    margin: 1rem 0 0;
+    text-align: center;
+    color: #c62828;
+}
+
+.auth-box > button {
+    display: block;
+    margin: 1rem auto 0;
+}

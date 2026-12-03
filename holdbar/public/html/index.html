@@ -5,21 +5,23 @@
     <title>Holdbar</title>
     <link rel="stylesheet" href="../stylesheet.css">
 </head>
-<body>
+<body class="auth-page">
+<div class="auth-box">
+    <h1>Login</h1>
 <form id="loginForm">
-    <div>
-        <label for="email">email:</label>
-        <input type="text" id="email" name="email" required>
+    <label for="email">email:</label>
+    <input type="email" id="email" name="email" required>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required>
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
 
+    <div class="buttons">
         <button type="submit">Login</button>
-        <button id="redirectToCreateUser" type="button">Opret bruger</button>
+        <button id="redirectToCreateUser" type="button" class="secondary">Opret bruger</button>
     </div>
-
 </form>
-<p id="message"></p>
+    <p id="message"></p>
+</div>
 <script src="../scripts/loginScript.js"></script>
 </body>
 </html>

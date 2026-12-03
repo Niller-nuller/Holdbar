@@ -1,10 +1,11 @@
 const links = [
     { href: '/frontPage', text: 'Forside' },
     { href: '/frigde', text: 'Køleskab' },
-    { href: '/meals', text: 'Retter' }
+    { href: '/meals', text: 'Retter' },
+    { href: '/favourites', text: 'Favoritter'}
 ];
 
-const header = document.createElement('header');
+const footer = document.createElement('footer');
 const nav = document.createElement('nav');
 
 links.forEach(link => {
@@ -17,5 +18,5 @@ links.forEach(link => {
     nav.appendChild(a);
 });
 
-header.appendChild(nav);
-document.body.prepend(header);
+footer.appendChild(nav);
+document.body.prepend(footer);

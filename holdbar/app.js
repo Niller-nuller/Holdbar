@@ -31,10 +31,13 @@ app.get('/frontPage', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'frontPage.html'));
 })
 app.get('/frigde', verify, (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'html', 'frigdePage.html'));
+    res.sendFile(path.join(__dirname, 'public', 'html', 'frigde.html'));
 })
 app.get('/meal/:id', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'thisMeal.html'));
+})
+app.get('/favourites', verify, (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'html', 'favourites.html'));
 })
 
 app.use('/api/meals', mealRoutes);
