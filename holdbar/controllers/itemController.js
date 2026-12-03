@@ -43,8 +43,8 @@ async function deleteItem(req, res) {
 }
 async function updateItem(req, res) {
     try {
-        const { name, expirationDate } = req.body;
-        const item = await itemService.update(req.user._id, req.params.id, { name, expirationDate });
+        const { name, amount, expirationDate } = req.body;
+        const item = await itemService.update(req.user._id, req.params.id, { name, amount, expirationDate });
         res.status(200).json(item);
     } catch (err) {
         handleError(res, err);

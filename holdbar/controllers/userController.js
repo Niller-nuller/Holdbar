@@ -39,15 +39,14 @@ return res.status(200).json(req.user);
 
 async function logoutUser(req, res) {
     try {
-        const token = req.cookies?.SessionID;
-        if(!token) {
-            return res.status(400).jso({error: 'No session found'});
+        const authHeader = req.headers['cookie'];
+        if(!authHeader) {
+            return res.status(204).json({error: 'No session found'});
         }
 
-        const alreadyBlackListed = await userService.logoutUser(token);
+        const alreadyBlackListed = await userService.logoutUser(authHeader);
         if(alreadyBlackListed) {
-            res.clearCookie('SessionID');
-            return res.status(400).json({error: 'Session already ended'});
+            return res.status(204).json({error: 'no authHeader found ended'});
         }
 
         await userService.createBlacklist(authHeader)
