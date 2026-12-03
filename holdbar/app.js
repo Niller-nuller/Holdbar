@@ -6,6 +6,7 @@ require('dotenv').config();
 const userRoutes = require('./routes/userRoute.js')
 const mealRoutes = require('./routes/mealRoute.js')
 const itemRoutes = require('./routes/itemRoutes.js')
+const favoriteRoutes = require('./routes/favoriteRoutes.js')
 const cookieParser = require('cookie-parser');
 const verify = require('./middelwares/verify.js')
 
@@ -40,6 +41,7 @@ app.get('/meal/:id', verify, (req, res) => {
 app.use('/api/meals', mealRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/items', itemRoutes);
+app.use('/api/favorites', favoriteRoutes);
 
 
 
