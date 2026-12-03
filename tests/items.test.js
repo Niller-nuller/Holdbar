@@ -170,3 +170,17 @@ test('PATCH /api/items/:id - should fail with invalid data', async () => {
     expect(item.expirationDate.toISOString().startsWith('2026-12-15')).toBe(true);
 
 })
+
+test('GET /api/meals/suggestions - should return a list of dishes based on fridge items', async () => {
+   const agentA = await loginAgent(Moriarty);
+
+    await agentA.post('/api/items').send({ name: 'Garlic', amount: '1', expirationDate: '2026-12-15' });
+    await agentA.post('/api/items').send({ name: 'Milk', amount: '1', expirationDate: '2024-12-15' });
+    await agentA.post('/api/items').send({ name: 'Tomato', amount: '1', expirationDate: '2025-12-15' });
+
+    const response = await agentA.get('/api/meals/suggestions');
+
+    expect(response.status).toBe(200);
+    const names = response.body.map((meal) => meal.mealName);
+    expect(names.map(n => n.toLowerCase())).toContain('ezme');
+});
