@@ -22,7 +22,7 @@ async function loginUser(req, res) {
             maxAge: 30 * 60 * 1000, // 30 minutes
             httpOnly: true,
             secure: process.env.NODE_ENV === "production", //Fucking ændre mig når vi launcher :)
-            sameSite: 'none'
+            sameSite: 'lax'
         };
         const token = user.generateToken();
         res.cookie('SessionID', token, options);
@@ -30,7 +30,6 @@ async function loginUser(req, res) {
     } catch (error) {
         handleError(res, error);
     }
-    res.end();
 }
 
 async function getMe(req, res) {
@@ -41,19 +40,19 @@ async function logoutUser(req, res) {
     try {
         const authHeader = req.headers['cookie'];
         if (!authHeader) {
-            return res.status(204).json({error: 'No auth header found.'});
+            return res.status(204).json({ error: 'No auth header found.' });
         }
-        const checkIfBlackListed = await userService.logoutUser(authHeader)
+        const checkIfBlackListed = await userService.logoutUser(authHeader);
         if (checkIfBlackListed) {
-            return res.status(204).json({error: 'No auth header found.'});
+            return res.status(204).json({ error: 'No auth header found.' });
         }
-        await userService.createBlacklist(authHeader)
-        res.setHeader('Clear-Site-Data', 'cookies')
+        await userService.createBlacklist(authHeader);
+        res.setHeader('Clear-Site-Data', 'cookies');
         res.status(200).json({ status: 'success', message: 'Logged out successfully' });
     } catch (err) {
-        res.status(500).json({ status: 'error', message: 'Internal Server Error'});
+        console.error('Logout failed:', err);
+        res.status(500).json({ status: 'error', message: 'Internal Server Error' });
     }
-    res.end();
 }
 
 module.exports = {
