@@ -4,7 +4,7 @@ document.getElementById('createUserForm').addEventListener('submit', async (e) =
 const email = document.getElementById('email').value;
 const password = document.getElementById('password').value;
 try{
-        const response = await fetch('api/users/createuser', {
+        const response = await fetch('/api/users/createuser', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({email, password}),

@@ -1,4 +1,7 @@
-document.getElementById('loginForm').addEventListener('submit', async (e) => {
+const loginForm = document.getElementById('loginForm');
+const message = document.getElementById('message');
+
+loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('email').value;
@@ -9,9 +12,11 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({email, password})
         });
-        const data = await response.json();
+
+        const data = await response.json().catch(() => ({}));
+
         if(!response.ok){
-            await setMessage(data.message)
+            message.textContent = data.message || data.error || 'Login failed';
             return;
         }
         window.location.href = '/frontPage';
@@ -19,7 +24,8 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
         await setMessage('Server connection interrupted')
     }
 });
-document.getElementById('loginForm').addEventListener('click', async () => {
+
+document.getElementById('redirectToCreateUser').addEventListener('click', async () => {
 
    window.location.href = '/newUser';
 });
