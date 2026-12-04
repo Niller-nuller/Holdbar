@@ -54,7 +54,11 @@ async function update(userId, itemId, updates) {
     try{
         const allowed = {};
         if (updates.name !== undefined) allowed.name = updates.name;
-        if (updates.expirationDate !== undefined) allowed.expirationDate = updates.expirationDate;
+        if (updates.expirationDate !== undefined) {
+            allowed.expirationDate = updates.expirationDate;
+            allowed.expiryNotifiedAt = null;
+        }
+
 
         const item = await Item.findOneAndUpdate({ _id: itemId, owner: userId }, allowed, { new: true, runValidators: true });
         if (!item) throw createError(404, 'Item not found');
