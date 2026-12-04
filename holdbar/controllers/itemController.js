@@ -1,5 +1,5 @@
 const itemService = require('../services/itemService');
-
+const translations = require('../middelwares/translation.js');
 function handleError(res, error) {
     const status = error.status || 500;
     res.status(status).json({ error: error.message });
@@ -50,5 +50,8 @@ async function updateItem(req, res) {
         handleError(res, err);
     }
 }
-
-module.exports = { createItem, getItems, getItem, deleteItem, updateItem };
+async function getIngredients(req, res) {
+    const names = Object.keys(translations).sort((a, b) => a.localeCompare(b, 'da'));
+    res.json(names);
+}
+module.exports = { createItem, getItems, getItem, deleteItem, updateItem, getIngredients };

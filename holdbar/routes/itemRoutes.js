@@ -8,6 +8,7 @@ router.use(verify); // every route below requires a logged-in user
 
 router.post('/', itemController.createItem);
 router.get('/', itemController.getItems);
+router.get('/ingredients', itemController.getIngredients);
 router.get('/:id', itemController.getItem);
 router.delete('/:id', itemController.deleteItem);
 router.patch('/:id', itemController.updateItem);

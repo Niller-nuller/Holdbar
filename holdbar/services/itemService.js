@@ -7,8 +7,9 @@ function createError(status, message) {
 }
 
 async function create(userId, name, amount, expirationDate) {
+    const cleanName = validateIngredientName(name);
     try {
-        return await Item.create({ name, amount, expirationDate, owner: userId });
+        return await Item.create({ cleanName, amount, expirationDate, owner: userId });
     } catch (error) {
         if (error.name === 'ValidationError') {
             throw createError(400, error.message);
@@ -53,7 +54,7 @@ async function remove(userId, itemId) {
 async function update(userId, itemId, updates) {
     try{
         const allowed = {};
-        if (updates.name !== undefined) allowed.name = updates.name;
+        if (updates.name !== undefined) allowed.name = validateIngredientName(updates.name);
         if (updates.amount !== undefined) allowed.amount = updates.amount;
         if (updates.expirationDate !== undefined) {
             allowed.expirationDate = updates.expirationDate;
@@ -70,6 +71,13 @@ async function update(userId, itemId, updates) {
         if (error.name === 'ValidationError') throw createError(400, error.message);
         throw createError(500, 'Failed to update item');
     }
+}
+function validateIngredientName(name) {
+    const key = typeof name === 'string' ? name.trim().toLowerCase() : '';
+    if (!Object.hasOwn(translations, key)) {
+        throw createError(400, 'Unknown ingredient');
+    }
+    return key; // cleaned, lowercase name to store
 }
 
 module.exports = { create, getAllForUser, getOne, remove, update };

@@ -99,9 +99,15 @@ cancelAddItemBtn.addEventListener('click', closeAddView);
 
 addItemForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const name = document.getElementById('itemName').value.trim().toLowerCase();
 
+
+    if (!knownIngredients.includes(name)) {
+        addItemError.textContent = 'Vælg en vare fra listen.';
+        return;
+    }
     const newItem = {
-        name: document.getElementById('itemName').value.trim(),
+        name,
         amount: document.getElementById('itemAmount').value.trim(),
         expirationDate: document.getElementById('itemExpiry').value
     };
@@ -126,5 +132,23 @@ addItemForm.addEventListener('submit', async (event) => {
         addItemError.textContent = 'Kunne ikke gemme varen. Prøv igen.';
     }
 });
+let knownIngredients = [];
 
-fetchItems()
+async function loadIngredients() {
+    try {
+        const response = await fetch('/api/items/ingredients');
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        knownIngredients = await response.json();
+
+        const list = document.getElementById('ingredientOptions');
+        knownIngredients.forEach(name => {
+            const option = document.createElement('option');
+            option.value = name;
+            list.appendChild(option);
+        });
+    } catch (error) {
+        console.error('Cannot load ingredients', error);
+    }
+}
+fetchItems();
+loadIngredients();
