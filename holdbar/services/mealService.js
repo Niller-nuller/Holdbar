@@ -1,6 +1,6 @@
 const mealRepo = require('../repository/mealRepo.js');
 const itemService = require('./itemService');
-
+const translations = require('../middelwares/translation.js');
 
 async function getMeals() {
     return mealRepo.getMeals();
@@ -41,13 +41,16 @@ async function getMealDetails(id) {
 
     return [meal];
 }
+const normalize = (text) => {
+    const key = text.trim().toLowerCase();
+    return translations[key] ?? key;
+};
 
 async function getMealsBasedOnFridge(userId){
     const [items, meals] = await Promise.all([
         itemService.getAllForUser(userId),
         mealRepo.getMeals()
     ]);
-    const normalize = (text) => text.trim().toLowerCase()
 
     const now = new Date();
     const have = new Set(

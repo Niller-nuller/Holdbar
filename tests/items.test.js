@@ -13,6 +13,11 @@ async function cleanup() {
     await Item.deleteMany({ owner: { $in: users.map(user => user._id) } });
     await User.deleteMany({ email: { $in: [Moriarty.email, Holmes.email] } });
 }
+const daysFromNow = (days) => {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return d.toISOString().split('T')[0];
+};
 
 async function loginAgent(user) {
     const agent = request.agent(app);
@@ -185,11 +190,24 @@ test('GET /api/meals/suggestions - should return a list of dishes based on fridg
     expect(names.map(n => n.toLowerCase())).toContain('ezme');
 });
 
-test('GET /api/meals/suggesttions - should return nothing as not items are in the users fridge', async () => {
+test('GET /api/meals/suggestions - returns an empty list when the fridge is empty', async () => {
     const agentA = await loginAgent(Moriarty);
 
     const response = await agentA.get('/api/meals/suggestions');
 
     expect(response.status).toBe(200);
     expect(response.body).toHaveLength(0);
+});
+
+
+test('GET /api/meals/suggestions - matches a Danish fridge item to an English dish', async () => {
+    const agentA = await loginAgent(Moriarty);
+
+    await agentA.post('/api/items').send({ name: 'Hvidløg', amount: '1', expirationDate: daysFromNow(10) });
+
+    const response = await agentA.get('/api/meals/suggestions');
+
+    expect(response.status).toBe(200);
+    const names = response.body.map((meal) => meal.mealName);
+    expect(names.map(n => n.toLowerCase())).toContain('ezme');
 });
