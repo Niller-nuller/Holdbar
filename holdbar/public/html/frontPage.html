@@ -6,9 +6,10 @@
     <link rel="stylesheet" href="../stylesheet.css">
 </head>
 <body>
+<button type="button" id="toggleViewBtn">Vis retter</button>
 <form>
     <div class="frigde">
-        <table class="userFridgeTable">
+        <table class="userFridgeTable" id="fridgeView">
             <tr>
                 <th>Ingrediens navn</th>
                 <th>Mængde</th>
@@ -19,7 +20,7 @@
     </div>
 
     <div class="meals">
-        <table class="mealsTable">
+        <table class="mealsTable" id="mealsView" hidden>
             <tr>
                 <th>Ret navn</th>
                 <th>Ingredienser</th>

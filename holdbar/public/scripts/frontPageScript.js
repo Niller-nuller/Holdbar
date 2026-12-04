@@ -1,5 +1,9 @@
 const userFridgeTable = document.getElementById('userFridgeTable');
 const userMealsTable = document.getElementById('userMealsTable');
+const toggleViewBtn = document.getElementById('toggleViewBtn');
+const fridgeView = document.getElementById('fridgeView');
+const mealsView = document.getElementById('mealsView');
+
 async function fetchItems(url = '/api/items/'){
     try{
         const response = await fetch(url);
@@ -34,7 +38,7 @@ async function renderItems(items){
         row.appendChild(amountCell);
         row.appendChild(date);
         userFridgeTable.appendChild(row);
-    })
+    });
 }
 async function fetchUserMeals(url = '/api/meals/suggestions'){
     try{
@@ -117,13 +121,30 @@ addItemForm.addEventListener('submit', async (event) => {
         }
         closeAddView();
         await fetchItems(); // reload the table so the new item appears
-        await fetchUserMeals();
+        if (!mealsView.hidden) {
+            await fetchUserMeals(); // meals are on screen, so update them too
+        }
     } catch (error) {
         console.error('Cannot add item', error);
         addItemError.textContent = 'Kunne ikke gemme varen. Prøv igen.';
     }
 });
-async function getPageItems() {
-    await Promise.all([fetchItems(), fetchUserMeals()]);
+function toggleView() {
+    const showingFridge = !fridgeView.hidden;
+
+    fridgeView.hidden = showingFridge;
+    mealsView.hidden = !showingFridge;
+    showAddItemBtn.hidden = showingFridge;
+
+    toggleViewBtn.textContent = showingFridge ? 'Vis køleskab' : 'Vis retter';
+
+    if (showingFridge) {
+        // we just switched TO the meals view
+        closeAddView();
+        userMealsTable.innerHTML = `<tr><td colspan="2">Loading...</td></tr>`;
+        fetchUserMeals();
+    }
 }
-getPageItems();
+
+toggleViewBtn.addEventListener('click', toggleView);
+fetchItems();
