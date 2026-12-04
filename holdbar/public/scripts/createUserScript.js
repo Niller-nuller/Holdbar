@@ -18,7 +18,7 @@ try{
         else if (response.status === 409) {
             await setMessage('Email already in use')
         } else if (response.status === 400) {
-            await setMessage('Please fill in all fields')
+            await setMessage('Please write a proper email address and password with at least 6 characters.')
         } else {
             await setMessage('Something went wrong')
         }
@@ -45,5 +45,5 @@ async function redirectToLogin() {
     buttonRedirect.addEventListener('click', () => {
         window.location.href = '/';
     });
-    document.body.appendChild(buttonRedirect);
+    document.querySelector('.auth-box').appendChild(buttonRedirect);
 }
