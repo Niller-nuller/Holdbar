@@ -16,6 +16,7 @@ async function add(userId, mealId) {
     let meal
     try{
         [meal] = await mealService.getMealDetails(mealId);
+        console.log('meal from lookup:', meal);
     } catch (error) {
         if (error.statusCode) throw createError(error.statusCode, error.message);
         throw createError(502, 'Meal API is unavailable');
@@ -24,13 +25,14 @@ async function add(userId, mealId) {
     try {
         return await Favorite.create({
             owner: userId,
-            mealId: meal.idMeal,
-            name: meal.strMeal,
-            thumbnail: meal.strMealTThumb,
+            mealId: meal.mealId,
+            name: meal.mealName,
+            thumbnail: meal.mealImage,
         })
     } catch (error) {
         if (error.code == 11000) throw createError(409, 'Already a favorite');
-        if (error.name == 'validateError') throw createError(400, error.message);
+        if (error.name == 'validationError') throw createError(400, error.message);
+        console.error('favorite add failed:', error);
         throw createError(500, 'Failed to add favorite');
     }
 }

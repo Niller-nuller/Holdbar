@@ -188,3 +188,216 @@ body {
     display: block;
     margin: 1rem auto 0;
 }
+
+.content-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 1.5rem 1rem 6rem; /* extra bottom space for the fixed footer */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #e8f5e9;
+    font-family: Arial, sans-serif;
+    color: #1b5e20;
+}
+
+.content-box {
+    width: 100%;
+    max-width: 950px;
+    padding: 2rem;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #a5d6a7;
+    border-top: 6px solid #2e7d32;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(46, 125, 50, 0.15);
+}
+
+.content-box.narrow {
+    max-width: 650px;
+}
+
+.content-box h1 {
+    margin: 0 0 1.5rem;
+    text-align: center;
+    color: #2e7d32;
+}
+
+.content-box h2 {
+    margin: 1.5rem 0 0.5rem;
+    color: #2e7d32;
+    border-bottom: 2px solid #c8e6c9;
+    padding-bottom: 0.3rem;
+}
+
+/* ---------- Search ---------- */
+.search-bar {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 0.7rem;
+    border: 1px solid #a5d6a7;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.2);
+}
+
+.content-box button {
+    padding: 0.7rem 1.4rem;
+    border: 2px solid #2e7d32;
+    border-radius: 6px;
+    background: #2e7d32;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.content-box button:hover {
+    background: #1b5e20;
+    border-color: #1b5e20;
+}
+
+.content-box button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ---------- Tables ---------- */
+.content-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.content-box th {
+    padding: 0.8rem;
+    background: #2e7d32;
+    color: white;
+    text-align: left;
+}
+
+.content-box th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.content-box th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.content-box td {
+    padding: 0.8rem;
+    border-bottom: 1px solid #c8e6c9;
+    vertical-align: middle;
+}
+
+.content-box tbody tr:nth-child(even) {
+    background: #f1f8f2;
+}
+
+.content-box tbody tr:hover {
+    background: #e8f5e9;
+}
+
+.content-box td a {
+    color: #2e7d32;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.content-box td a:hover {
+    text-decoration: underline;
+}
+
+.content-box td img {
+    display: block;
+    border-radius: 8px;
+}
+
+/* ---------- Category dropdown (in the table header) ---------- */
+.category-header {
+    position: relative;
+}
+
+.content-box .category-header button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.content-box .category-header button:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+#categoryMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+#categoryMenu[hidden] {
+    display: none;
+}
+
+#categoryMenu li {
+    padding: 0.5rem 1rem;
+    color: #2e7d32;
+    font-weight: normal;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#categoryMenu li:hover {
+    background: #e8f5e9;
+}
+
+/* ---------- Single meal page ---------- */
+#mealImage {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 1rem;
+    border-radius: 10px;
+    border: 3px solid #a5d6a7;
+}
+
+.favorite-row {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+#mealIngredients {
+    padding-left: 1.5rem;
+}
+
+#mealIngredients li {
+    padding: 0.2rem 0;
+}
+
+#mealInstructions {
+    white-space: pre-line; /* keeps the line breaks from the API */
+    line-height: 1.6;
+    color: #333;
+}
