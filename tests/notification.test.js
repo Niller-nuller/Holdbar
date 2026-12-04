@@ -36,10 +36,10 @@ async function subscribe() {
 
 test('notifies once for an item expiring soon and sets the flag', async () => {
     await subscribe();
-    const item = await Item.create({ name: 'mælk', amount: '1 liter', owner, expirationDate: new Date(Date.now() + day) });
+    const item = await Item.create({ name: 'mælk', amount: '1', category: 'Mejeri', owner, expirationDate: new Date(Date.now() + day) });
 
-    await notifyExpiringItems(3, sendNotification);
-    await notifyExpiringItems(3, sendNotification); // second run must not send again
+    await notifyExpiringItems(2, sendNotification);
+    await notifyExpiringItems(2, sendNotification); // second run must not send again
 
     expect(sendNotification).toHaveBeenCalledTimes(1);
     expect((await Item.findById(item._id)).expiryNotifiedAt).not.toBeNull();
@@ -47,27 +47,27 @@ test('notifies once for an item expiring soon and sets the flag', async () => {
 
 test('does not notify for items far from expiring', async () => {
     await subscribe();
-    await Item.create({ name: 'ris', amount: '1 kg', owner, expirationDate: new Date(Date.now() + 30 * day) });
+    await Item.create({ name: 'ris', amount: '1', category: 'Kolonial', owner, expirationDate: new Date(Date.now() + 30 * day) });
 
-    await notifyExpiringItems(3, sendNotification);
+    await notifyExpiringItems(2, sendNotification);
 
     expect(sendNotification).not.toHaveBeenCalled();
 });
 
 test('keeps the flag empty when the user has no subscription', async () => {
-    const item = await Item.create({ name: 'ost', amount: '1 pakke', owner, expirationDate: new Date(Date.now() + day) });
+    const item = await Item.create({ name: 'ost', amount: '1', category: 'Mejeri', owner, expirationDate: new Date(Date.now() + day) });
 
-    await notifyExpiringItems(3, sendNotification);
+    await notifyExpiringItems(2, sendNotification);
 
     expect((await Item.findById(item._id)).expiryNotifiedAt).toBeNull();
 });
 
 test('removes a dead subscription (410)', async () => {
     await subscribe();
-    await Item.create({ name: 'yoghurt', amount: '1 bæger', owner, expirationDate: new Date(Date.now() + day) });
+    await Item.create({ name: 'yoghurt', amount: '1', category: 'Mejeri', owner, expirationDate: new Date(Date.now() + day) });
     sendNotification.mockRejectedValueOnce({ statusCode: 410 });
 
-    await notifyExpiringItems(3, sendNotification);
+    await notifyExpiringItems(2, sendNotification);
 
     expect(await PushSubscription.countDocuments({ owner })).toBe(0);
 });

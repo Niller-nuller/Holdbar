@@ -11,7 +11,8 @@
         <table class="userFridgeTable">
             <tr>
                 <th>Ingrediens navn</th>
-                <th>Mængde</th>
+                <th>Antal</th>
+                <th>Kategori</th>
                 <th>Udløbs dato</th>
             </tr>
             <tbody id="userFridgeTable"></tbody>
@@ -26,8 +27,22 @@
             <input type="text" id="itemName" required>
         </label>
         <label>
-            Mængde
-            <input type="text" id="itemAmount" required>
+            Antal
+            <input type="number" id="itemAmount" min="1" step="1" inputmode="numeric" title="Angiv et positivt helt antal, fx 2" required>
+        </label>
+        <label>
+            Kategori
+            <select id="itemCategory" required>
+                <option value="" selected disabled>Vælg kategori</option>
+                <option value="Mejeri">Mejeri</option>
+                <option value="Frugt og grønt">Frugt og grønt</option>
+                <option value="Kød og fisk">Kød og fisk</option>
+                <option value="Brød og bagværk">Brød og bagværk</option>
+                <option value="Kolonial">Kolonial</option>
+                <option value="Frost">Frost</option>
+                <option value="Drikkevarer">Drikkevarer</option>
+                <option value="Andet">Andet</option>
+            </select>
         </label>
         <label>
             Udløbs dato

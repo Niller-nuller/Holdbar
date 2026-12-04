@@ -14,7 +14,7 @@ async function fetchItems(url = '/api/items/'){
         await renderItems(items);
     } catch(error){
         console.error('Cannot fetch fridge items', error);
-        userFridgeTable.innerHTML = `<tr><td colspan="3">Error fetching user items</td></tr>`;
+        userFridgeTable.innerHTML = `<tr><td colspan="4">Error fetching user items</td></tr>`;
     }
 }
 
@@ -22,7 +22,7 @@ async function renderItems(items){
     userFridgeTable.innerHTML = '';
 
     if(!userFridgeTable || items.length === 0){
-        userFridgeTable.innerHTML = `<tr><td colspan="3">No fridage vares found</td></tr>`;
+        userFridgeTable.innerHTML = `<tr><td colspan="4">No fridage vares found</td></tr>`;
         return;
     }
     items.forEach(item => {
@@ -31,12 +31,12 @@ async function renderItems(items){
         const nameCell = document.createElement('td');
         nameCell.textContent = item.name;
         const amountCell = document.createElement('td');
-        amountCell.textContent = item.amount;
+        amountCell.textContent = `${item.amount} stk.`;
+        const categoryCell = document.createElement('td');
+        categoryCell.textContent = item.category;
         const date = document.createElement('td');
-        date.textContent = item.expirationDate;
-        row.appendChild(nameCell);
-        row.appendChild(amountCell);
-        row.appendChild(date);
+        date.textContent = item.expirationDate.split('T')[0];
+        row.append(nameCell, amountCell, categoryCell, date);
         userFridgeTable.appendChild(row);
     });
 }
@@ -85,6 +85,15 @@ const cancelAddItemBtn = document.getElementById('cancelAddItemBtn');
 const addItemView = document.getElementById('addItemView');
 const addItemForm = document.getElementById('addItemForm');
 const addItemError = document.getElementById('addItemError');
+const itemExpiryInput = document.getElementById('itemExpiry');
+
+function formatLocalDate(date) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${date.getFullYear()}-${month}-${day}`;
+}
+
+itemExpiryInput.min = formatLocalDate(new Date());
 
 function openAddView() {
     addItemView.hidden = false;
@@ -104,9 +113,21 @@ cancelAddItemBtn.addEventListener('click', closeAddView);
 
 addItemForm.addEventListener('submit', async (event) => {
     event.preventDefault(); // stops the page from reloading
+    const amount = document.getElementById('itemAmount').value.trim();
+    const numericAmount = Number(amount);
+    if (!Number.isSafeInteger(numericAmount) || numericAmount <= 0) {
+        addItemError.textContent = 'Antallet skal være et positivt helt tal.';
+        return;
+    }
+    if (itemExpiryInput.value < itemExpiryInput.min) {
+        addItemError.textContent = 'Udløbsdatoen må ikke være i fortiden.';
+        return;
+    }
+
     const newItem = {
         name: document.getElementById('itemName').value.trim(),
-        amount: document.getElementById('itemAmount').value.trim(),
+        amount,
+        category: document.getElementById('itemCategory').value,
         expirationDate: document.getElementById('itemExpiry').value
     };
 

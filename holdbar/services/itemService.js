@@ -6,10 +6,43 @@ function createError(status, message) {
     return error;
 }
 
-async function create(userId, name, amount, expirationDate) {
+function validateAmount(amount) {
+    const count = typeof amount === 'number' ? amount
+        : typeof amount === 'string' && /^\d+$/.test(amount) ? Number(amount)
+            : NaN;
+    if (!Number.isSafeInteger(count) || count <= 0) {
+        throw createError(400, 'Amount must be a positive whole number of units.');
+    }
+}
+
+function dateInCopenhagen(date) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Copenhagen',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+    return `${values.year}-${values.month}-${values.day}`;
+}
+
+function validateExpirationDate(expirationDate) {
+    const date = new Date(expirationDate);
+    if (Number.isNaN(date.getTime())) {
+        throw createError(400, 'Expiration date must be a valid date.');
+    }
+    if (dateInCopenhagen(date) < dateInCopenhagen(new Date())) {
+        throw createError(400, 'Expiration date cannot be in the past.');
+    }
+}
+
+async function create(userId, name, amount, category, expirationDate) {
     try {
-        return await Item.create({ name, amount, expirationDate, owner: userId });
+        validateAmount(amount);
+        validateExpirationDate(expirationDate);
+        return await Item.create({ name, amount, category, expirationDate, owner: userId });
     } catch (error) {
+        if (error.status) throw error;
         if (error.name === 'ValidationError') {
             throw createError(400, error.message);
         }
@@ -54,8 +87,13 @@ async function update(userId, itemId, updates) {
     try{
         const allowed = {};
         if (updates.name !== undefined) allowed.name = updates.name;
-        if (updates.amount !== undefined) allowed.amount = updates.amount;
+        if (updates.amount !== undefined) {
+            validateAmount(updates.amount);
+            allowed.amount = updates.amount;
+        }
+        if (updates.category !== undefined) allowed.category = updates.category;
         if (updates.expirationDate !== undefined) {
+            validateExpirationDate(updates.expirationDate);
             allowed.expirationDate = updates.expirationDate;
             allowed.expiryNotifiedAt = null;
         }
