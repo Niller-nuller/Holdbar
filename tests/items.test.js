@@ -3,7 +3,7 @@ import request, {agent} from 'supertest';
 import {app} from "../holdbar/app.js";
 import mongoose from "mongoose";
 const User = require("../holdbar/models/User");
-const Item = require("../holdbar/models/Item");
+const Item = require("../holdbar/models/item");
 
 const Moriarty = { email: 'item@example.com', password: 'password123' };
 const Holmes = { email: 'item2@example.com', password: 'password456' };
