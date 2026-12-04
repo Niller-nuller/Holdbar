@@ -9,7 +9,7 @@ mongoose.connect(uri)
     .then(() => console.log('MongoDB tilsluttet'))
     .catch(err => console.error('MongoDB fejl:', err));
 
-cron.schedule('0 8 * * *', () => {
+cron.schedule('*/5 * * * *', () => {
    notifyExpiringItems(2).catch(console.error);
 }, { timezone: 'Europe/Copenhagen' });
 

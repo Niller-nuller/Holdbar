@@ -1,6 +1,9 @@
-const webpush = require('web-push');
-const Item = require('../models/Item');
-const PushSubscription = require('../models/PushSubscription.js');
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../../.env') });
+
+const webpush = require('web-push')
+const Item = require('../models/item')
+const PushSubscription = require('../models/PushSubscription')
 
 webpush.setVapidDetails(
     process.env.VAPID_SUBJECT,
@@ -8,8 +11,8 @@ webpush.setVapidDetails(
     process.env.VAPID_PRIVATE_KEY,
 );
 
-async function notifyExpiringItems(daysAhead = 3) {
-    const limit = new Date(Date.now() + daysAhead * 24 * 60 * 1000);
+async function notifyExpiringItems(daysAhead = 2, sendNotification = webpush.sendNotification) {
+    const limit = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
 
     const items = await Item.find({
         expirationDate: {$lte: limit},
@@ -30,13 +33,13 @@ async function notifyExpiringItems(daysAhead = 3) {
         const payload = JSON.stringify({
             title: 'Items expiring soon',
             body: ownerItems.map((i) => i.name).join(', '),
-            url: '/',
+            url: '/frontPage',
         });
 
         let delivered = false;
         for (const sub of subs) {
             try {
-                await webpush.sendNotification(
+                await sendNotification(
                     { endpoint: sub.endpoint, keys: sub.keys },
                     payload
                 );
