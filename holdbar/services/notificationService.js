@@ -1,6 +1,6 @@
-const webpush = require('web-push')
-const Item = require('../models/item')
-const PushSubscription = require('../models/PushSubscription')
+const webpush = require('web-push');
+const Item = require('../models/Item');
+const PushSubscription = require('../models/PushSubscription.js');
 
 webpush.setVapidDetails(
     process.env.VAPID_SUBJECT,

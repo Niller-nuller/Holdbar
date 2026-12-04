@@ -1,6 +1,6 @@
 const express = require('express');
 const verify = require('../middelwares/verify');
-const PushSubscription = require('../models/pushSubscription');
+const PushSubscription = require('../models/PushSubscription');
 
 const router = express.Router();
 
