@@ -1,5 +1,5 @@
-let userFridgeTable = document.getElementById('userFridgeTable');
-
+const userFridgeTable = document.getElementById('userFridgeTable');
+const userMealsTable = document.getElementById('userMealsTable');
 async function fetchItems(url = '/api/items/'){
     try{
         const response = await fetch(url);
@@ -35,6 +35,45 @@ async function renderItems(items){
         row.appendChild(date);
         userFridgeTable.appendChild(row);
     })
+}
+async function fetchUserMeals(url = '/api/meals/suggestions'){
+    try{
+        const response = await fetch(url);
+
+        if(!response.ok){
+            throw new Error('HTTP error! status');
+        }
+        const userMeals = await response.json();
+        await renderUserMeals(userMeals);
+    }catch(error){
+        console.error('Cannot fetch meals', error);
+        userFridgeTable.innerHTML = `<tr><td colspan="3">Error fetching user meals</td></tr>`;
+    }
+}
+async function renderUserMeals(userMeals){
+    userMealsTable.innerHTML = '';
+
+    if(!userMealsTable || userMeals.length === 0){
+        userMealsTable.innerHTML = `<tr><td colspan="3">No meals found for fridge vares</td></tr>`;
+        return;
+    }
+    userMeals.forEach(meal => {
+        const row = document.createElement('tr');
+        const nameCell = document.createElement('td');
+        nameCell.textContent = meal.mealName;
+        const ingredientsCell = document.createElement('td');
+        ingredientsCell.textContent = meal.missing.length === 0
+            ? 'U have all you need'
+            : `Missing: ${meal.missing.length} ingredients`;
+        const img = document.createElement('img');
+        img.src = meal.mealImage;
+        img.alt = meal.mealName;
+        img.style.maxWidth = '100px';
+        img.style.maxHeight = '100px';
+        row.append(img, nameCell, ingredientsCell);
+        userMealsTable.appendChild(row);
+    });
+
 }
 
 const showAddItemBtn = document.getElementById('showAddItemBtn');
@@ -83,4 +122,7 @@ addItemForm.addEventListener('submit', async (event) => {
         addItemError.textContent = 'Kunne ikke gemme varen. Prøv igen.';
     }
 });
-fetchItems();
+async function getPageItems() {
+    await Promise.all([fetchItems(), fetchUserMeals()]);
+}
+getPageItems();
