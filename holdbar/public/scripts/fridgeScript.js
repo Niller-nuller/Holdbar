@@ -5,6 +5,12 @@ const addItemView = document.getElementById('addItemView');
 const addItemForm = document.getElementById('addItemForm');
 const addItemError = document.getElementById('addItemError');
 const submitBtn = document.getElementById('submitItemBtn');
+const categoryInput = document.getElementById('itemCategory');
+let fridgeItems = [];
+
+const categoryFilterElement = document.getElementById('categoryFilter');
+
+categoryFilterElement.addEventListener('change', () => renderItems(fridgeItems));
 
 async function fetchItems(url = '/api/items/'){
     try{
@@ -13,25 +19,34 @@ async function fetchItems(url = '/api/items/'){
             throw new Error('HTTP error! status');
         }
         const items = await response.json();
-        await renderItems(items);
+        fridgeItems = items;
+        renderItems(items);
     } catch(error){
         console.error('Cannot fetch fridge items', error);
         userFridgeTable.innerHTML = `<tr><td colspan="3">Error fetching user items</td></tr>`;
     }
 }
 
-async function renderItems(items){
+function renderItems(items){
     userFridgeTable.innerHTML = '';
+    const filteredItems = categoryFilterElement.value
+        ? items.filter(item => (item.category || 'Andet') === categoryFilterElement.value)
+        : items;
 
-    if(!userFridgeTable || items.length === 0){
-        userFridgeTable.innerHTML = `<tr><td colspan="3">No fridage vares found</td></tr>`;
+    if(filteredItems.length === 0){
+        const message = categoryFilterElement.value ? 'Ingen varer i denne kategori' : 'Ingen varer fundet';
+        userFridgeTable.innerHTML = `<tr><td colspan="3">${message}</td></tr>`;
         return;
     }
-    items.forEach(item => {
+    filteredItems.forEach(item => {
         const row = document.createElement('tr');
 
         const nameCell = document.createElement('td');
         nameCell.textContent = item.name;
+        const categoryText = document.createElement('small');
+        categoryText.textContent = item.category || 'Andet';
+        nameCell.appendChild(document.createElement('br'));
+        nameCell.appendChild(categoryText);
         const amountCell = document.createElement('td');
         amountCell.textContent = item.amount;
         const date = document.createElement('td');
@@ -57,6 +72,7 @@ function editItem(item) {
 
     document.getElementById('itemName').value = item.name ?? '';
     document.getElementById('itemAmount').value = item.amount ?? '';
+    categoryInput.value = item.category ?? 'Andet';
     document.getElementById('itemExpiry').value = item.expirationDate
         ? item.expirationDate.split('T')[0] // date inputs need YYYY-MM-DD
         : '';
@@ -103,6 +119,7 @@ addItemForm.addEventListener('submit', async (event) => {
     const newItem = {
         name: document.getElementById('itemName').value.trim(),
         amount: document.getElementById('itemAmount').value.trim(),
+        category: categoryInput.value.trim(),
         expirationDate: document.getElementById('itemExpiry').value
     };
 

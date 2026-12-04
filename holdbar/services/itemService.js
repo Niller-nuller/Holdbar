@@ -6,9 +6,15 @@ function createError(status, message) {
     return error;
 }
 
-async function create(userId, name, amount, expirationDate) {
+async function create(userId, name, amount, expirationDate, category) {
+    if (typeof category !== 'string' || category.trim() === '') {
+        throw createError(400, 'Category is required');
+    }
+
     try {
-        return await Item.create({ name, amount, expirationDate, owner: userId });
+        const itemData = { name, amount, expirationDate, owner: userId };
+        if (category !== undefined) itemData.category = category;
+        return await Item.create(itemData);
     } catch (error) {
         if (error.name === 'ValidationError') {
             throw createError(400, error.message);
@@ -55,6 +61,7 @@ async function update(userId, itemId, updates) {
         const allowed = {};
         if (updates.name !== undefined) allowed.name = updates.name;
         if (updates.amount !== undefined) allowed.amount = updates.amount;
+        if (updates.category !== undefined) allowed.category = updates.category;
         if (updates.expirationDate !== undefined) {
             allowed.expirationDate = updates.expirationDate;
             allowed.expiryNotifiedAt = null;
