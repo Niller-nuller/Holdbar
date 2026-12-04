@@ -184,3 +184,12 @@ test('GET /api/meals/suggestions - should return a list of dishes based on fridg
     const names = response.body.map((meal) => meal.mealName);
     expect(names.map(n => n.toLowerCase())).toContain('ezme');
 });
+
+test('GET /api/meals/suggesttions - should return nothing as not items are in the users fridge', async () => {
+    const agentA = await loginAgent(Moriarty);
+
+    const response = await agentA.get('/api/meals/suggestions');
+
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveLength(0);
+});
