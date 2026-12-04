@@ -1,5 +1,5 @@
 const webpush = require('web-push')
-const Item = require('../models/item')
+const Item = require('../models/Item')
 const PushSubscription = require('../models/PushSubscription')
 
 webpush.setVapidDetails(
@@ -8,8 +8,8 @@ webpush.setVapidDetails(
     process.env.VAPID_PRIVATE_KEY,
 );
 
-async function notifyExpiringItems(daysAhead = 3) {
-    const limit = new Date(Date.now() + daysAhead * 24 * 60 * 1000);
+async function notifyExpiringItems(daysAhead = 2) {
+    const limit = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
 
     const items = await Item.find({
         expirationDate: {$lte: limit},

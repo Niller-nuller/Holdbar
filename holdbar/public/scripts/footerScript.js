@@ -58,3 +58,38 @@ settings.append(cogButton, menu);
 
 footer.append(nav, settings);
 document.body.prepend(footer);
+
+
+function urlBase64ToUint8Array(base64) {
+    const padding = '='.repeat((4 - (base64.length % 4)) % 4);
+    const raw = atob((base64 + padding).replace(/-/g, '+').replace(/_/g, '/'));
+    return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
+}
+
+async function enableNotifications() {
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+        alert('Push notifications are not supported on this device');
+        return;
+    }
+    if ((await Notification.requestPermission()) !== 'granted') return;
+
+    const reg = await navigator.serviceWorker.register('/sw.js');
+    const { key } = await (await fetch('/api/push/public-key')).json();
+
+    const sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(key),
+    });
+
+    const res = await fetch('/api/push/subscribe', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(sub),
+    });
+    alert(res.ok ? 'Notifications enabled' : 'Could not save subscription');
+}
+
+document
+    .getElementById('enable-notifications')
+    .addEventListener('click', enableNotifications);
