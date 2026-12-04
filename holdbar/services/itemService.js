@@ -6,9 +6,9 @@ function createError(status, message) {
     return error;
 }
 
-async function create(userId, name, expirationDate) {
+async function create(userId, name, amount, expirationDate) {
     try {
-        return await Item.create({ name, expirationDate, owner: userId });
+        return await Item.create({ name, amount, expirationDate, owner: userId });
     } catch (error) {
         if (error.name === 'ValidationError') {
             throw createError(400, error.message);

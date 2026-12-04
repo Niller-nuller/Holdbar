@@ -1,7 +1,7 @@
-const loginForm = document.getElementById('loginForm');
+const loginFrom = document.getElementById('loginForm');
 const message = document.getElementById('message');
 
-loginForm.addEventListener('submit', async (e) => {
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const email = document.getElementById('email').value;
@@ -16,7 +16,7 @@ loginForm.addEventListener('submit', async (e) => {
         const data = await response.json().catch(() => ({}));
 
         if(!response.ok){
-            message.textContent = data.message || data.error || 'Login failed';
+            message.textContent = data.mesage || data.error || 'Login failed'
             return;
         }
         window.location.href = '/frontPage';
@@ -24,7 +24,6 @@ loginForm.addEventListener('submit', async (e) => {
         await setMessage('Server connection interrupted')
     }
 });
-
 document.getElementById('redirectToCreateUser').addEventListener('click', async () => {
 
    window.location.href = '/newUser';

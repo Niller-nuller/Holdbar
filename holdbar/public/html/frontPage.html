@@ -8,12 +8,13 @@
 <body>
 <form>
     <div class="frigde">
-        <table class="frigdeTable">
+        <table class="userFridgeTable">
             <tr>
                 <th>Ingrediens navn</th>
                 <th>Mængde</th>
                 <th>Udløbs dato</th>
             </tr>
+            <tbody id="userFridgeTable"></tbody>
         </table>
     </div>
 
@@ -26,7 +27,29 @@
         </table>
     </div>
 </form>
+<button type="button" id="showAddItemBtn">Tilføj vare</button>
 
-<script src="/scripts/footerScript.js"></script>
+<div id="addItemView" hidden>
+    <form id="addItemForm">
+        <label>
+            Ingrediens navn
+            <input type="text" id="itemName" required>
+        </label>
+        <label>
+            Mængde
+            <input type="text" id="itemAmount" required>
+        </label>
+        <label>
+            Udløbs dato
+            <input type="date" id="itemExpiry" required>
+        </label>
+
+        <button type="submit">Gem</button>
+        <button type="button" id="cancelAddItemBtn">Annuller</button>
+        <p id="addItemError"></p>
+    </form>
+</div>
+<script src="/scripts/headerScript.js"></script>
+<script src="../scripts/frontPageScript.js"></script>
 </body>
 </html>
