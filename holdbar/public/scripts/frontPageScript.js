@@ -3,6 +3,12 @@ const userMealsTable = document.getElementById('userMealsTable');
 const toggleViewBtn = document.getElementById('toggleViewBtn');
 const fridgeView = document.getElementById('fridgeView');
 const mealsView = document.getElementById('mealsView');
+const categoryFilter = document.getElementById('categoryFilter');
+const categoryFilterLabel = document.getElementById('categoryFilterLabel');
+const categoryInput = document.getElementById('itemCategory');
+let fridgeItems = [];
+
+categoryFilter.addEventListener('change', () => renderItems(fridgeItems));
 
 async function fetchItems(url = '/api/items/'){
     try{
@@ -11,6 +17,7 @@ async function fetchItems(url = '/api/items/'){
             throw new Error('HTTP error! status');
         }
         const items = await response.json();
+        fridgeItems = items;
         await renderItems(items);
     } catch(error){
         console.error('Cannot fetch fridge items', error);
@@ -20,16 +27,24 @@ async function fetchItems(url = '/api/items/'){
 
 async function renderItems(items){
     userFridgeTable.innerHTML = '';
+    const filteredItems = categoryFilter.value
+        ? items.filter(item => (item.category || 'Andet') === categoryFilter.value)
+        : items;
 
-    if(!userFridgeTable || items.length === 0){
-        userFridgeTable.innerHTML = `<tr><td colspan="3">No fridage vares found</td></tr>`;
+    if(filteredItems.length === 0){
+        const message = categoryFilter.value ? 'Ingen varer i denne kategori' : 'Ingen varer fundet';
+        userFridgeTable.innerHTML = `<tr><td colspan="3">${message}</td></tr>`;
         return;
     }
-    items.forEach(item => {
+    filteredItems.forEach(item => {
         const row = document.createElement('tr');
 
         const nameCell = document.createElement('td');
         nameCell.textContent = item.name;
+        const categoryText = document.createElement('small');
+        categoryText.textContent = item.category || 'Andet';
+        nameCell.appendChild(document.createElement('br'));
+        nameCell.appendChild(categoryText);
         const amountCell = document.createElement('td');
         amountCell.textContent = item.amount;
         const date = document.createElement('td');
@@ -107,6 +122,7 @@ addItemForm.addEventListener('submit', async (event) => {
     const newItem = {
         name: document.getElementById('itemName').value.trim(),
         amount: document.getElementById('itemAmount').value.trim(),
+        category: categoryInput.value,
         expirationDate: document.getElementById('itemExpiry').value
     };
 
@@ -134,6 +150,8 @@ function toggleView() {
 
     fridgeView.hidden = showingFridge;
     mealsView.hidden = !showingFridge;
+    categoryFilter.hidden = showingFridge;
+    categoryFilterLabel.hidden = showingFridge;
     showAddItemBtn.hidden = showingFridge;
 
     toggleViewBtn.textContent = showingFridge ? 'Vis køleskab' : 'Vis retter';

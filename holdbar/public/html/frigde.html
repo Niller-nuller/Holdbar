@@ -8,6 +8,18 @@
 <body>
 <form>
     <div class="frigde">
+        <label id="categoryFilterLabel" for="categoryFilter">Filtrér efter kategori</label>
+        <select id="categoryFilter">
+            <option value="">Alle kategorier</option>
+            <option value="Mejeri">Mejeri</option>
+            <option value="Frugt & grønt">Frugt &amp; grønt</option>
+            <option value="Kød & fisk">Kød &amp; fisk</option>
+            <option value="Brød & bagværk">Brød &amp; bagværk</option>
+            <option value="Drikkevarer">Drikkevarer</option>
+            <option value="Frost">Frost</option>
+            <option value="Kolonial">Kolonial</option>
+            <option value="Andet">Andet</option>
+        </select>
         <table class="userFridgeTable">
             <tr>
                 <th>Ingrediens navn</th>
@@ -29,6 +41,18 @@
             Mængde
             <input type="text" id="itemAmount" required>
         </label>
+        <label for="itemCategory">Kategori</label>
+        <select id="itemCategory" name="category" required>
+            <option value="" selected disabled>Vælg kategori</option>
+            <option value="Mejeri">Mejeri</option>
+            <option value="Frugt & grønt">Frugt &amp; grønt</option>
+            <option value="Kød & fisk">Kød &amp; fisk</option>
+            <option value="Brød & bagværk">Brød &amp; bagværk</option>
+            <option value="Drikkevarer">Drikkevarer</option>
+            <option value="Frost">Frost</option>
+            <option value="Kolonial">Kolonial</option>
+            <option value="Andet">Andet</option>
+        </select>
         <label>
             Udløbs dato
             <input type="date" id="itemExpiry" required>

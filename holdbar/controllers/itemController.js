@@ -7,8 +7,8 @@ function handleError(res, error) {
 
 async function createItem(req, res) {
     try {
-        const { name, amount, expirationDate } = req.body;
-        const item = await itemService.create(req.user._id, name, amount, expirationDate);
+        const { name, amount, category, expirationDate } = req.body;
+        const item = await itemService.create(req.user._id, name, amount, expirationDate, category);
         res.status(201).json(item);
     } catch (err) {
         handleError(res, err);
@@ -43,8 +43,8 @@ async function deleteItem(req, res) {
 }
 async function updateItem(req, res) {
     try {
-        const { name, amount, expirationDate } = req.body;
-        const item = await itemService.update(req.user._id, req.params.id, { name, amount, expirationDate });
+        const { name, amount, category, expirationDate } = req.body;
+        const item = await itemService.update(req.user._id, req.params.id, { name, amount, category, expirationDate });
         res.status(200).json(item);
     } catch (err) {
         handleError(res, err);
