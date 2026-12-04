@@ -9,11 +9,13 @@ const itemRoutes = require('./routes/itemRoutes.js')
 const favoriteRoutes = require('./routes/favoriteRoutes.js')
 const cookieParser = require('cookie-parser');
 const verify = require('./middelwares/verify.js')
+const pushRoutes = require('./routes/pushRoutes.js')
 
 const app = express();
 app.use(morgan('dev'));
 app.use(cookieParser());
 app.use(express.json());
+app.use(express.static('public'));
 app.use('/html', (req, res) => res.redirect('/'))
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -40,6 +42,7 @@ app.get('/favourites', verify, (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'html', 'favourites.html'));
 })
 
+app.use('/api/push', pushRoutes);
 app.use('/api/meals', mealRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/items', itemRoutes);
