@@ -117,6 +117,7 @@ addItemForm.addEventListener('submit', async (event) => {
         }
         closeAddView();
         await fetchItems(); // reload the table so the new item appears
+        await fetchUserMeals();
     } catch (error) {
         console.error('Cannot add item', error);
         addItemError.textContent = 'Kunne ikke gemme varen. Prøv igen.';
