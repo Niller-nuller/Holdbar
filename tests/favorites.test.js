@@ -11,9 +11,9 @@ const userA = { email: 'favtesta@livemail.dk', password: '66666666' };
 const userB = { email: 'favtestb@livemail.dk', password: '66666666' };
 
 const fakeMeal = {
-    idMeal: '52772',
-    strMeal: 'Teriyaki Chicken Casserole',
-    strMealThumb: 'https://example.com/teriyaki.jpg',
+    mealId: '52772',
+    mealName: 'Teriyaki Chicken Casserole',
+    mealImage: 'https://example.com/teriyaki.jpg',
 };
 
 async function cleanup() {
@@ -38,7 +38,7 @@ beforeEach(async () => {
     await cleanup();
     vi.restoreAllMocks();
     vi.spyOn(mealService, 'getMealDetails').mockImplementation(async (id) => {
-        if (id === fakeMeal.idMeal) return [fakeMeal];
+        if (id === fakeMeal.mealId) return [fakeMeal];
         const error = new Error(`No meal found with ID "${id}"`);
         error.statusCode = 404;
         throw error;
@@ -60,7 +60,7 @@ test('POST /api/favorites - should add a favorite', async () => {
 
 
     expect(response.status).toBe(201);
-    expect(response.body.name).toBe(fakeMeal.strMeal);
+    expect(response.body.name).toBe(fakeMeal.mealName);
     expect(response.body.owner).toBe(dbUser._id.toString());
 });
 

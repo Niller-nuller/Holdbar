@@ -1,5 +1,61 @@
 const id = window.location.pathname.split('/').pop();
+const favoriteBtn = document.getElementById('favoriteBtn');
+let favoriteIds = new Set();
 
+//dette er functionerne til at favorisere
+async function loadFavoriteIds() {
+    const res = await fetch('/api/favorites', { credentials: 'include' });
+    if (!res.ok) return new Set();
+    const favs = await res.json();
+    return new Set(favs.map((f) => String(f.mealId)));
+}
+
+async function addFavorite(mealId) {
+    const res = await fetch('/api/favorites', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mealId: String(mealId) }),
+    });
+
+    if (!res.ok) {
+        const body = await res.text();
+        console.error(`Add favorite failed ${res.status}`, body)
+    }
+    return res.ok || res.status === 409;
+}
+
+async function removeFavorite(mealId) {
+    const res = await fetch(`/api/favorites/${encodeURIComponent(mealId)}`, {
+        method: 'DELETE',
+        credentials: 'include',
+    });
+    return res.ok;
+}
+
+async function toggleFavorite(mealId) {
+    mealId = String(mealId);
+    if (favoriteIds.has(mealId)) {
+        if (await removeFavorite(mealId)) favoriteIds.delete(mealId);
+    } else {
+        if (await addFavorite(mealId)) favoriteIds.add(mealId);
+    }
+}
+
+function updateFavoriteButton() {
+    favoriteBtn.textContent = favoriteIds.has(String(id))
+        ? '♥ Fjern fra favoritter'
+        : '♡ Tilføj til favoritter';
+}
+
+favoriteBtn.addEventListener('click', async () => {
+    favoriteBtn.disabled = true; // prevents double clicks while the request runs
+    await toggleFavorite(id);
+    updateFavoriteButton();
+    favoriteBtn.disabled = false;
+});
+
+//her fra vises alle detaljerne til et måltid
 async function loadMeal() {
     try{
         const response = await fetch(`/api/meals/details/${id}`);
@@ -33,5 +89,10 @@ function renderMeal(meal) {
         list.appendChild(li);
     });
 }
+
+(async () => {
+    favoriteIds = await loadFavoriteIds();
+    updateFavoriteButton();
+})();
 
 loadMeal();

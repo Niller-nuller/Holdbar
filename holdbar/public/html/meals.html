@@ -5,10 +5,14 @@
     <title>Holdbar</title>
     <link rel="stylesheet" href="../stylesheet.css">
 </head>
-<body>
+<body class="content-page">
+<div class="content-box">
 
-<input type="text" id="search" placeholder="søg efter en ret...">
-<button id="searchBtn">søg</button>
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="søg efter en ret...">
+        <button id="searchBtn">søg</button>
+    </div>
+
     <table>
         <thead>
         <tr>
@@ -23,7 +27,7 @@
         </thead>
         <tbody id="mealsTableBody"></tbody>
     </table>
-
+</div>
 <script src="../scripts/mealScript.js"></script>
 <script src="/scripts/footerScript.js"></script>
 </body>
