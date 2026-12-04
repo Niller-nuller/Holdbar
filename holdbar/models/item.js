@@ -4,6 +4,7 @@ const itemSchema = new mongoose.Schema({
     name: { type: String, required: true, trim: true },
     amount: {type: String, required: true, trim: true},
     expirationDate: { type: Date, required: true, trim: true },
+    expiryNotifiedAt: { type: Date, default: null },
     owner: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',

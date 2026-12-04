@@ -27,5 +27,8 @@ function getMealsByCategory(req, res) {
 function getMealDetails(req, res) {
     return sendMealResponse(res, () => mealService.getMealDetails(req.params.id));
 }
+function getMealBasedOnFridge(req, res){
+    return sendMealResponse(res, () => mealService.getMealsBasedOnFridge(req.user._id));
+}
 
-module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails};
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails, getMealBasedOnFridge};

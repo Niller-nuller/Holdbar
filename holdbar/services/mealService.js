@@ -1,4 +1,6 @@
 const mealRepo = require('../repository/mealRepo.js');
+const itemService = require('./itemService');
+
 
 async function getMeals() {
     return mealRepo.getMeals();
@@ -40,4 +42,36 @@ async function getMealDetails(id) {
     return [meal];
 }
 
-module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails};
+async function getMealsBasedOnFridge(userId){
+    const [items, meals] = await Promise.all([
+        itemService.getAllForUser(userId),
+        mealRepo.getMeals()
+    ]);
+    const normalize = (text) => text.trim().toLowerCase()
+
+    const now = new Date();
+    const have = new Set(
+        items
+            .filter(item => new Date(item.expirationDate) >= now)
+            .map(item => normalize(item.name))
+    );
+
+    return meals
+        .map(meal => {
+            const names = meal.mealIngredients.map(ing => normalize(ing.name));
+            return {
+                mealId: meal.mealId,
+                mealName: meal.mealName,
+                mealImage: meal.mealImage,
+                matched: names.filter(name => have.has(name)),
+                missing: names.filter(name => !have.has(name))
+            };
+        })
+        .filter(meal => meal.matched.length > 0)
+        .sort((a, b) =>
+            a.missing.length - b.missing.length ||
+            b.matched.length - a.matched.length
+        );
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails, getMealsBasedOnFridge};

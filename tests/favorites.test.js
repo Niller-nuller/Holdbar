@@ -3,7 +3,7 @@ import request from 'supertest';
 import { app } from '../holdbar/app.js';
 import mongoose from 'mongoose';
 const User = require('../holdbar/models/User');
-const Favorite = require('../holdbar/models/Favorite');
+const Favorite = require('../holdbar/models/favorite');
 const mealService = require('../holdbar/services/mealService');
 
 
