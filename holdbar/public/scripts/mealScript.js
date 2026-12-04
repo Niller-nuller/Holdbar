@@ -3,6 +3,7 @@ const searchInput = document.getElementById('search');
 const searchButton = document.getElementById('searchBtn');
 const categoryButton = document.getElementById('categoryBtn');
 const categoryMenu = document.getElementById('category-list');
+let favoriteIds = new Set();
 
 async function fetchMeals(url = '/api/meals') {
     try {
@@ -17,7 +18,7 @@ async function fetchMeals(url = '/api/meals') {
         renderMeals(meals);
     } catch (error){
         console.error('Cannot fetch meals:', error);
-        tableBody.innerHTML = `<tr><td colspan="3">Error fetching meals</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="5">Error fetching meals</td></tr>`;
     }
 }
 
@@ -25,13 +26,33 @@ function renderMeals(meals) {
     tableBody.innerHTML = '';
 
     if (!meals || meals.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="3">No meals found</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="5">No meals found</td></tr>`;
         return;
     }
 
     meals.forEach(meal => {
         const row = document.createElement('tr');
         const mealUrl = `/meal/${meal.mealId}`;
+        const mealId = meal.mealId;
+
+        const favoriteCell = document.createElement('td');
+        const favButton = document.createElement('button');
+        favButton.type = 'button';
+        favButton.className = 'fav-btn';
+        const updateFavButton = () => {
+            const isFav = favoriteIds.has(mealId);
+            favButton.textContent = isFav ? '★' : '☆';
+            favButton.title = isFav ? 'Fjern fra favoritter' : 'Tilføj til favoritter';
+            favButton.classList.toggle('active', isFav);
+        };
+        updateFavButton();
+        favButton.addEventListener('click', async () => {
+            favButton.disabled = true;
+            await toggleFavorite(mealId, favoriteIds);
+            updateFavButton();
+            favButton.disabled = false;
+        });
+        favoriteCell.appendChild(favButton);
 
         const nameCell = document.createElement('td');
         const nameLink = document.createElement('a');
@@ -57,7 +78,7 @@ function renderMeals(meals) {
         const categoryCell = document.createElement('td');
         categoryCell.textContent = meal.mealCategory;
 
-        row.append(imageCell, nameCell, ingredientsCell, categoryCell);
+        row.append(favoriteCell, imageCell, nameCell, ingredientsCell, categoryCell);
         tableBody.appendChild(row);
     });
 }
@@ -104,6 +125,9 @@ categoryButton.addEventListener('click', (event) => {
 
 document.addEventListener('click', (event) => {
     categoryMenu.hidden = true;
-})
+});
 
-fetchMeals();
+(async () => {
+    favoriteIds = await loadFavoriteIds();
+    fetchMeals();
+})();

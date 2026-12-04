@@ -341,6 +341,15 @@ body {
     text-decoration: underline;
 }
 
+.content-box .fav-btn {
+    padding: 0.2rem 0.5rem;
+    border: none;
+    background: none;
+    color: #2e7d32;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
 #categoryMenu {
     position: absolute;
     top: 100%;
@@ -400,4 +409,16 @@ body {
     white-space: pre-line; /* keeps the line breaks from the API */
     line-height: 1.6;
     color: #333;
+}
+
+footer .settings-menu button.notify {
+    color: #2e7d32;
+}
+
+footer .settings-menu button.notify:hover {
+    background: #e8f5e9;
+}
+
+footer .settings-menu {
+    min-width: 100%;
 }
