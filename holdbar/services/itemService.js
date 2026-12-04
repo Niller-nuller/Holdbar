@@ -54,6 +54,7 @@ async function update(userId, itemId, updates) {
     try{
         const allowed = {};
         if (updates.name !== undefined) allowed.name = updates.name;
+        if (updates.amount !== undefined) allowed.amount = updates.amount;
         if (updates.expirationDate !== undefined) {
             allowed.expirationDate = updates.expirationDate;
             allowed.expiryNotifiedAt = null;
