@@ -6,6 +6,18 @@ const mealsView = document.getElementById('mealsView');
 const categoryFilter = document.getElementById('categoryFilter');
 const categoryFilterLabel = document.getElementById('categoryFilterLabel');
 const categoryInput = document.getElementById('itemCategory');
+const showAddItemBtn = document.getElementById('showAddItemBtn');
+const cancelAddItemBtn = document.getElementById('cancelAddItemBtn');
+const addItemView = document.getElementById('addItemView');
+const addItemForm = document.getElementById('addItemForm');
+const addItemError = document.getElementById('addItemError');
+const itemNameInput = document.getElementById('itemName');
+const suggestionList = document.getElementById('ingredientSuggestions');
+const daToEn = new Map();
+const enToDa = new Map();
+
+let danishNames = [];
+let activeIndex = -1;
 let fridgeItems = [];
 
 categoryFilter.addEventListener('change', () => renderItems(fridgeItems));
@@ -48,7 +60,9 @@ async function renderItems(items){
         const amountCell = document.createElement('td');
         amountCell.textContent = item.amount;
         const date = document.createElement('td');
-        date.textContent = item.expirationDate;
+        date.textContent = item.expirationDate
+            ? new Date(item.expirationDate).toLocaleDateString('da-DK')
+            : '';
         row.appendChild(nameCell);
         row.appendChild(amountCell);
         row.appendChild(date);
@@ -66,7 +80,7 @@ async function fetchUserMeals(url = '/api/meals/suggestions'){
         await renderUserMeals(userMeals);
     }catch(error){
         console.error('Cannot fetch meals', error);
-        userFridgeTable.innerHTML = `<tr><td colspan="3">Error fetching user meals</td></tr>`;
+        userMealsTable.innerHTML = `<tr><td colspan="3">Error fetching user meals</td></tr>`;
     }
 }
 async function renderUserMeals(userMeals){
@@ -78,28 +92,120 @@ async function renderUserMeals(userMeals){
     }
     userMeals.forEach(meal => {
         const row = document.createElement('tr');
+        const mealUrl = `/meal/${meal.mealId}`;
+
         const nameCell = document.createElement('td');
-        nameCell.textContent = meal.mealName;
+        const nameLink = document.createElement('a');
+        nameLink.href = mealUrl;
+        nameLink.textContent = meal.mealName;
+        nameCell.appendChild(nameLink);
+
         const ingredientsCell = document.createElement('td');
         ingredientsCell.textContent = meal.missing.length === 0
             ? 'U have all you need'
             : `Missing: ${meal.missing.length} ingredients`;
+
+        const imageCell = document.createElement('td');
+        const imageLink = document.createElement('a');
+        imageLink.href = mealUrl;
         const img = document.createElement('img');
         img.src = meal.mealImage;
         img.alt = meal.mealName;
-        img.style.maxWidth = '100px';
-        img.style.maxHeight = '100px';
-        row.append(img, nameCell, ingredientsCell);
+        imageLink.appendChild(img);
+        imageCell.appendChild(imageLink);
+
+        row.append(imageCell, nameCell, ingredientsCell);
         userMealsTable.appendChild(row);
     });
 
 }
 
-const showAddItemBtn = document.getElementById('showAddItemBtn');
-const cancelAddItemBtn = document.getElementById('cancelAddItemBtn');
-const addItemView = document.getElementById('addItemView');
-const addItemForm = document.getElementById('addItemForm');
-const addItemError = document.getElementById('addItemError');
+async function loadIngredientNames() {
+    try {
+        const response = await fetch('/api/meals/translations');
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+        const dictionary = await response.json();
+
+        Object.entries(dictionary).forEach(([da, en]) => {
+            daToEn.set(da.toLowerCase(), en);
+            if (!enToDa.has(en.toLowerCase())) enToDa.set(en.toLowerCase(), da);
+        });
+        danishNames = Object.keys(dictionary).sort((a, b) => a.localeCompare(b, 'da'));
+    } catch (error) {
+        console.error('Cannot fetch ingredient names', error);
+    }
+}
+
+function displayName(englishName) {
+    const da = enToDa.get(String(englishName).toLowerCase()) || englishName;
+    return da.charAt(0).toUpperCase() + da.slice(1);
+}
+
+function findIngredient(typed) {
+    return daToEn.get(typed.trim().toLowerCase()) || null;
+}
+
+function hideSuggestions() {
+    suggestionList.hidden = true;
+    suggestionList.innerHTML = '';
+    activeIndex = -1;
+}
+
+function chooseSuggestion(name) {
+    itemNameInput.value = name.charAt(0).toUpperCase() + name.slice(1);
+    hideSuggestions();
+}
+
+function showSuggestions() {
+    const typed = itemNameInput.value.trim().toLowerCase();
+    hideSuggestions();
+    if (!typed) return;
+
+    const matches = danishNames
+        .filter(name => name.toLowerCase().startsWith(typed))
+        .slice(0, 8);
+    if (matches.length === 0) return;
+
+    matches.forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+        li.addEventListener('mousedown', (event) => {
+            event.preventDefault();
+            chooseSuggestion(name);
+        });
+        suggestionList.appendChild(li);
+    });
+    suggestionList.hidden = false;
+}
+
+function highlight(index) {
+    const items = [...suggestionList.children];
+    items.forEach(li => li.classList.remove('active'));
+    if (items[index]) items[index].classList.add('active');
+}
+
+itemNameInput.addEventListener('input', showSuggestions);
+itemNameInput.addEventListener('blur', hideSuggestions);
+
+itemNameInput.addEventListener('keydown', (event) => {
+    const count = suggestionList.children.length;
+    if (suggestionList.hidden || count === 0) return;
+
+    if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        activeIndex = (activeIndex + 1) % count;
+        highlight(activeIndex);
+    } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        activeIndex = (activeIndex - 1 + count) % count;
+        highlight(activeIndex);
+    } else if (event.key === 'Enter' && activeIndex >= 0) {
+        event.preventDefault();
+        chooseSuggestion(suggestionList.children[activeIndex].textContent.toLowerCase());
+    } else if (event.key === 'Escape') {
+        hideSuggestions();
+    }
+});
 
 function openAddView() {
     addItemView.hidden = false;
@@ -109,6 +215,7 @@ function openAddView() {
 
 function closeAddView() {
     addItemForm.reset();
+    hideSuggestions();
     addItemError.textContent = '';
     addItemView.hidden = true;
     showAddItemBtn.hidden = false;
@@ -118,9 +225,17 @@ showAddItemBtn.addEventListener('click', openAddView);
 cancelAddItemBtn.addEventListener('click', closeAddView);
 
 addItemForm.addEventListener('submit', async (event) => {
-    event.preventDefault(); // stops the page from reloading
+    event.preventDefault();
+
+    const ingredient = findIngredient(itemNameInput.value);
+    if (!ingredient) {
+        addItemError.textContent = 'vælg en ingredient fra listen';
+        itemNameInput.focus();
+        return;
+    }
+
     const newItem = {
-        name: document.getElementById('itemName').value.trim(),
+        name: ingredient,
         amount: document.getElementById('itemAmount').value.trim(),
         category: categoryInput.value,
         expirationDate: document.getElementById('itemExpiry').value
@@ -136,9 +251,9 @@ addItemForm.addEventListener('submit', async (event) => {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
         closeAddView();
-        await fetchItems(); // reload the table so the new item appears
+        await fetchItems();
         if (!mealsView.hidden) {
-            await fetchUserMeals(); // meals are on screen, so update them too
+            await fetchUserMeals();
         }
     } catch (error) {
         console.error('Cannot add item', error);
@@ -159,10 +274,10 @@ function toggleView() {
     if (showingFridge) {
         // we just switched TO the meals view
         closeAddView();
-        userMealsTable.innerHTML = `<tr><td colspan="2">Loading...</td></tr>`;
+        userMealsTable.innerHTML = `<tr><td colspan="3">Loading...</td></tr>`;
         fetchUserMeals();
     }
 }
 
 toggleViewBtn.addEventListener('click', toggleView);
-fetchItems();
+loadIngredientNames().then(fetchItems);
