@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <title>Holdbar</title>
 </head>
-<body>
+<body class="content-page">
+<div class="content-box">
 <form>
     <div class="frigde">
         <label id="categoryFilterLabel" for="categoryFilter">Filtrér efter kategori</label>
@@ -25,6 +26,7 @@
                 <th>Ingrediens navn</th>
                 <th>Mængde</th>
                 <th>Udløbs dato</th>
+                <th></th>
             </tr>
             <tbody id="userFridgeTable"></tbody>
         </table>
@@ -37,11 +39,14 @@
             Ingrediens navn
             <input type="text" id="itemName" required>
         </label>
+
         <label>
             Mængde
             <input type="text" id="itemAmount" required>
         </label>
+
         <label for="itemCategory">Kategori</label>
+
         <select id="itemCategory" name="category" required>
             <option value="" selected disabled>Vælg kategori</option>
             <option value="Mejeri">Mejeri</option>
@@ -53,6 +58,7 @@
             <option value="Kolonial">Kolonial</option>
             <option value="Andet">Andet</option>
         </select>
+
         <label>
             Udløbs dato
             <input type="date" id="itemExpiry" required>
@@ -61,10 +67,12 @@
         <button type="submit">Gem</button>
         <button type="button" id="cancelAddItemBtn">Annuller</button>
         <p id="addItemError"></p>
+        <button type="submit" id="submitItemBtn">Gem</button>
     </form>
 </div>
+</div>
 
-<button type="submit" id="submitItemBtn">Gem</button>
+
 <script src="/scripts/footerScript.js"></script>
 <script src="../scripts/fridgeScript.js"></script>
 </body>

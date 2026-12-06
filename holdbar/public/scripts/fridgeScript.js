@@ -43,24 +43,37 @@ function renderItems(items){
 
         const nameCell = document.createElement('td');
         nameCell.textContent = item.name;
+
         const categoryText = document.createElement('small');
         categoryText.textContent = item.category || 'Andet';
         nameCell.appendChild(document.createElement('br'));
         nameCell.appendChild(categoryText);
+
         const amountCell = document.createElement('td');
         amountCell.textContent = item.amount;
+
         const date = document.createElement('td');
-        date.textContent = item.expirationDate;
+        date.textContent = item.expirationDate
+        ? new Date(item.expirationDate).toLocaleDateString('da-DK')
+            :'';
+
+        const actionCell = document.createElement('td');
+        actionCell.className = 'actionCell';
+
         const editButton = document.createElement('button');
         editButton.type = 'button';
+        editButton.className = 'editButton';
         editButton.textContent = 'Edit';
         editButton.addEventListener('click', () => editItem(item));
+
         const deleteButton = document.createElement('button');
         deleteButton.type = 'button';
+        deleteButton.className = 'deleteButton';
         deleteButton.textContent = 'Remove Item';
         deleteButton.addEventListener('click', () => deleteItem(item._id));
 
-        row.append(nameCell, amountCell, date, editButton, deleteButton);
+        actionCell.append(editButton, deleteButton);
+        row.append(nameCell, amountCell, date, actionCell);
         userFridgeTable.appendChild(row);
     });
 }

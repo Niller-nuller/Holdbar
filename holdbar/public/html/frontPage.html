@@ -7,76 +7,97 @@
     <link rel="stylesheet" href="/stylesheet.css">
     <link rel="manifest" href="/manifest.json">
 </head>
-<body>
-<button type="button" id="toggleViewBtn">Vis retter</button>
-<form>
-    <div class="frigde">
-        <label id="categoryFilterLabel" for="categoryFilter">Filtrér efter kategori</label>
-        <select id="categoryFilter">
-            <option value="">Alle kategorier</option>
-            <option value="Mejeri">Mejeri</option>
-            <option value="Frugt & grønt">Frugt &amp; grønt</option>
-            <option value="Kød & fisk">Kød &amp; fisk</option>
-            <option value="Brød & bagværk">Brød &amp; bagværk</option>
-            <option value="Drikkevarer">Drikkevarer</option>
-            <option value="Frost">Frost</option>
-            <option value="Kolonial">Kolonial</option>
-            <option value="Andet">Andet</option>
-        </select>
-        <table class="userFridgeTable" id="fridgeView">
-            <tr>
-                <th>Ingrediens navn</th>
-                <th>Mængde</th>
-                <th>Udløbs dato</th>
-            </tr>
-            <tbody id="userFridgeTable"></tbody>
-        </table>
+<body class="content-page">
+<div class="content-box">
+
+    <div class="toolbar">
+    <button type="button" id="toggleViewBtn">Vis retter</button>
+
+        <div class="filter">
+            <div class="frigde">
+                <label id="categoryFilterLabel" for="categoryFilter">Filtrér efter kategori</label>
+                <select id="categoryFilter">
+                    <option value="">Alle kategorier</option>
+                    <option value="Mejeri">Mejeri</option>
+                    <option value="Frugt & grønt">Frugt &amp; grønt</option>
+                    <option value="Kød & fisk">Kød &amp; fisk</option>
+                    <option value="Brød & bagværk">Brød &amp; bagværk</option>
+                    <option value="Drikkevarer">Drikkevarer</option>
+                    <option value="Frost">Frost</option>
+                    <option value="Kolonial">Kolonial</option>
+                    <option value="Andet">Andet</option>
+                </select>
+            </div>
+        </div>
     </div>
 
-    <div class="meals">
-        <table class="mealsTable" id="mealsView" hidden>
-            <tr>
-                <th>Ret navn</th>
-                <th>Ingredienser</th>
-            </tr>
-            <tbody id="userMealsTable"></tbody>
-        </table>
+            <table class="userFridgeTable" id="fridgeView">
+                <thead>
+                    <tr>
+                        <th>Ingrediens navn</th>
+                        <th>Mængde</th>
+                        <th>Udløbs dato</th>
+                    </tr>
+                </thead>
+                <tbody id="userFridgeTable"></tbody>
+            </table>
+
+
+        <div class="meals">
+            <table class="mealsTable" id="mealsView" hidden>
+                <tr>
+                    <th></th>
+                    <th>Ret navn</th>
+                    <th>Ingredienser</th>
+                </tr>
+                <tbody id="userMealsTable"></tbody>
+            </table>
+        </div>
+
+    <button type="button" id="showAddItemBtn">Tilføj vare</button>
+
+    <div id="addItemView" hidden>
+        <form id="addItemForm">
+            <label for="itemName">Ingrediens navn</label>
+            <div class="autocomplete">
+                <input type="text" id="itemName" autocomplete="off" required>
+                <ul id="ingredientSuggestions" hidden></ul>
+            </div>
+
+            <label>
+                Mængde
+                <input type="text" id="itemAmount" required>
+            </label>
+
+            <label for="itemCategory">Kategori</label>
+
+            <select id="itemCategory" name="category" required>
+                <option value="" selected disabled>Vælg kategori</option>
+                <option value="Mejeri">Mejeri</option>
+                <option value="Frugt & grønt">Frugt &amp; grønt</option>
+                <option value="Kød & fisk">Kød &amp; fisk</option>
+                <option value="Brød & bagværk">Brød &amp; bagværk</option>
+                <option value="Drikkevarer">Drikkevarer</option>
+                <option value="Frost">Frost</option>
+                <option value="Kolonial">Kolonial</option>
+                <option value="Andet">Andet</option>
+            </select>
+
+            <label>
+                Udløbs dato
+                <input type="date" id="itemExpiry" required>
+            </label>
+
+            <div class="form-buttons">
+                <button type="submit">Gem</button>
+                <button type="button" id="cancelAddItemBtn">Annuller</button>
+            </div>
+            <p id="addItemError"></p>
+        </form>
     </div>
-</form>
-<button type="button" id="showAddItemBtn">Tilføj vare</button>
-
-<div id="addItemView" hidden>
-    <form id="addItemForm">
-        <label>
-            Ingrediens navn
-            <input type="text" id="itemName" required>
-        </label>
-        <label>
-            Mængde
-            <input type="text" id="itemAmount" required>
-        </label>
-        <label for="itemCategory">Kategori</label>
-        <select id="itemCategory" name="category" required>
-            <option value="" selected disabled>Vælg kategori</option>
-            <option value="Mejeri">Mejeri</option>
-            <option value="Frugt & grønt">Frugt &amp; grønt</option>
-            <option value="Kød & fisk">Kød &amp; fisk</option>
-            <option value="Brød & bagværk">Brød &amp; bagværk</option>
-            <option value="Drikkevarer">Drikkevarer</option>
-            <option value="Frost">Frost</option>
-            <option value="Kolonial">Kolonial</option>
-            <option value="Andet">Andet</option>
-        </select>
-        <label>
-            Udløbs dato
-            <input type="date" id="itemExpiry" required>
-        </label>
-
-        <button type="submit">Gem</button>
-        <button type="button" id="cancelAddItemBtn">Annuller</button>
-        <p id="addItemError"></p>
-    </form>
 </div>
+
+
 <script src="/scripts/footerScript.js"></script>
 <script src="../scripts/frontPageScript.js"></script>
 </body>

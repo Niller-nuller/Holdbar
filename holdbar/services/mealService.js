@@ -77,4 +77,8 @@ async function getMealsBasedOnFridge(userId){
         );
 }
 
-module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails, getMealsBasedOnFridge};
+function getTranslation() {
+    return translations;
+}
+
+module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails, getMealsBasedOnFridge, getTranslation};
