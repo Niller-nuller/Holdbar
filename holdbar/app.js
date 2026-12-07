@@ -10,6 +10,7 @@ const favoriteRoutes = require('./routes/favoriteRoutes.js')
 const cookieParser = require('cookie-parser');
 const verify = require('./middelwares/verify.js')
 const pushRoutes = require('./routes/pushRoutes.js')
+const errorHandler = require("./middelwares/errorHandler");
 
 const app = express();
 app.use(morgan('dev'));
@@ -46,7 +47,7 @@ app.use('/api/meals', mealRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/favorites', favoriteRoutes);
-
+app.use(errorHandler);
 
 
 module.exports = {app, mongoose};

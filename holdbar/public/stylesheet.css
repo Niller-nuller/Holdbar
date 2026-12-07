@@ -564,6 +564,10 @@ footer .settings-menu {
     box-sizing: border-box;
     margin-bottom: 0;
 }
+.autocomplete { position: relative; }
+#suggestionList { position: absolute; left: 0; right: 0; margin: 0; padding: 0; list-style: none; background: white; border: 1px solid #ccc; z-index: 10; }
+#suggestionList li { padding: 6px 8px; cursor: pointer; }
+#suggestionList li.active, #suggestionList li:hover { background: #eee; }
 
 #ingredientSuggestions {
     position: absolute;

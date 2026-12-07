@@ -15,15 +15,12 @@ async function sendMealResponse(res, action) {
 function getMeals(req, res) {
     return sendMealResponse(res, () => mealService.getMeals());
 }
-
 function getMealsByName(req, res) {
     return sendMealResponse(res, () => mealService.getMealsByName(req.params.name));
 }
-
 function getMealsByCategory(req, res) {
     return sendMealResponse(res, () => mealService.getMealsByCategory(req.params.category));
 }
-
 function getMealDetails(req, res) {
     return sendMealResponse(res, () => mealService.getMealDetails(req.params.id));
 }
@@ -31,7 +28,7 @@ function getMealBasedOnFridge(req, res){
     return sendMealResponse(res, () => mealService.getMealsBasedOnFridge(req.user._id));
 }
 function getTranslation(req, res) {
-    res.status(200).json(mealService.getTranslation());
+    return sendMealResponse(res, () => mealService.getTranslation());
 }
 
 module.exports = {getMeals, getMealsByName, getMealsByCategory, getMealDetails, getMealBasedOnFridge, getTranslation};

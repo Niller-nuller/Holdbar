@@ -77,7 +77,7 @@ async function getMealsBasedOnFridge(userId){
         );
 }
 
-function getTranslation() {
+async function getTranslation() {
     return translations;
 }
 

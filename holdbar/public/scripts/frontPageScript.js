@@ -12,7 +12,8 @@ const addItemView = document.getElementById('addItemView');
 const addItemForm = document.getElementById('addItemForm');
 const addItemError = document.getElementById('addItemError');
 const itemNameInput = document.getElementById('itemName');
-const suggestionList = document.getElementById('ingredientSuggestions');
+const suggestionList = document.getElementById('suggestionList');
+const itemExpiryDateInput = document.getElementById('itemExpiry');
 const daToEn = new Map();
 const enToDa = new Map();
 
@@ -69,7 +70,7 @@ async function renderItems(items){
         userFridgeTable.appendChild(row);
     });
 }
-async function fetchUserMeals(url = '/api/meals/suggestions'){
+async function fetchUserMeals(url = '/api/meals/mealSuggestions'){
     try{
         const response = await fetch(url);
 
@@ -122,11 +123,15 @@ async function renderUserMeals(userMeals){
 
 async function loadIngredientNames() {
     try {
-        const response = await fetch('/api/meals/translations');
+        const response = await fetch('/api/meals/translation');
         if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const dictionary = await response.json();
 
         Object.entries(dictionary).forEach(([da, en]) => {
+            if (typeof en !== 'string') {
+                console.warn('Not a string:', da, en);
+                return;
+            }
             daToEn.set(da.toLowerCase(), en);
             if (!enToDa.has(en.toLowerCase())) enToDa.set(en.toLowerCase(), da);
         });
@@ -145,47 +150,6 @@ function findIngredient(typed) {
     return daToEn.get(typed.trim().toLowerCase()) || null;
 }
 
-function hideSuggestions() {
-    suggestionList.hidden = true;
-    suggestionList.innerHTML = '';
-    activeIndex = -1;
-}
-
-function chooseSuggestion(name) {
-    itemNameInput.value = name.charAt(0).toUpperCase() + name.slice(1);
-    hideSuggestions();
-}
-
-function showSuggestions() {
-    const typed = itemNameInput.value.trim().toLowerCase();
-    hideSuggestions();
-    if (!typed) return;
-
-    const matches = danishNames
-        .filter(name => name.toLowerCase().startsWith(typed))
-        .slice(0, 8);
-    if (matches.length === 0) return;
-
-    matches.forEach(name => {
-        const li = document.createElement('li');
-        li.textContent = name.charAt(0).toUpperCase() + name.slice(1);
-        li.addEventListener('mousedown', (event) => {
-            event.preventDefault();
-            chooseSuggestion(name);
-        });
-        suggestionList.appendChild(li);
-    });
-    suggestionList.hidden = false;
-}
-
-function highlight(index) {
-    const items = [...suggestionList.children];
-    items.forEach(li => li.classList.remove('active'));
-    if (items[index]) items[index].classList.add('active');
-}
-
-itemNameInput.addEventListener('input', showSuggestions);
-itemNameInput.addEventListener('blur', hideSuggestions);
 
 itemNameInput.addEventListener('keydown', (event) => {
     const count = suggestionList.children.length;
@@ -229,8 +193,18 @@ addItemForm.addEventListener('submit', async (event) => {
 
     const ingredient = findIngredient(itemNameInput.value);
     if (!ingredient) {
-        addItemError.textContent = 'vælg en ingredient fra listen';
+        addItemError.textContent = 'Ingrediensen kendes ikke af programmet';
         itemNameInput.focus();
+        return;
+    }
+    const expirationDate = itemExpiryDateInput.value;
+
+    if (!expirationDate) {
+        addItemError.textContent = 'Vælg en udløbsdato.';
+        return;
+    }
+    if (expirationDate < todayString()) {
+        addItemError.textContent = 'Udløbsdatoen er overskredet.';
         return;
     }
 
@@ -238,7 +212,7 @@ addItemForm.addEventListener('submit', async (event) => {
         name: ingredient,
         amount: document.getElementById('itemAmount').value.trim(),
         category: categoryInput.value,
-        expirationDate: document.getElementById('itemExpiry').value
+        expirationDate: itemExpiryDateInput.min = todayString()
     };
 
     try {
@@ -278,6 +252,54 @@ function toggleView() {
         fetchUserMeals();
     }
 }
+function todayString() {
+    const d = new Date();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${month}-${day}`;
+}
+
+function showSuggestions(query) {
+    const q = query.trim().toLowerCase();
+    suggestionList.innerHTML = '';
+    activeIndex = -1;
+
+    if (!q) return hideSuggestions();
+
+    const matches = danishNames
+        .filter(name => name.includes(q))
+        .sort((a, b) => b.startsWith(q) - a.startsWith(q))
+        .slice(0, 8);
+
+    if (matches.length === 0) return hideSuggestions();
+
+    matches.forEach(name => {
+        const li = document.createElement('li');
+        li.textContent = name;
+        // mousedown fires before the input loses focus, so the click isn't lost
+        li.addEventListener('mousedown', () => chooseSuggestion(name));
+        suggestionList.appendChild(li);
+    });
+    suggestionList.hidden = false;
+}
+
+function highlight(index) {
+    [...suggestionList.children].forEach((li, i) => li.classList.toggle('active', i === index));
+}
+
+function chooseSuggestion(name) {
+    itemNameInput.value = name;
+    hideSuggestions();
+}
+
+function hideSuggestions() {
+    suggestionList.hidden = true;
+    suggestionList.innerHTML = '';
+    activeIndex = -1;
+}
+
+itemNameInput.addEventListener('input', () => showSuggestions(itemNameInput.value));
+itemNameInput.addEventListener('blur', hideSuggestions);
 
 toggleViewBtn.addEventListener('click', toggleView);
 loadIngredientNames().then(fetchItems);
