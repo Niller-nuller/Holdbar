@@ -8,8 +8,8 @@ const router = express.Router();
 
 router.get('/', mealController.getMeals);
 router.get('/category/:category', validateMealCategory, mealController.getMealsByCategory);
-router.get('/suggestions',verify, mealController.getMealBasedOnFridge);
+router.get('/mealSuggestions',verify, mealController.getMealBasedOnFridge);
+router.get('/translation', mealController.getTranslation);
 router.get('/details/:id', validateMealId, mealController.getMealDetails);
 router.get('/:name', validateMealName, mealController.getMealsByName);
-router.get('/translation', mealController.getTranslation);
 module.exports = router;

@@ -36,10 +36,13 @@
 <button type="button" id="showAddItemBtn">Tilføj vare</button>
 <div id="addItemView" hidden>
     <form id="addItemForm">
-        <label>
-            Ingrediens navn
-            <input type="text" id="itemName" required>
-        </label>
+        <label for="itemName">Ingrediens navn</label>
+        <div class="autocomplete">
+            <input type="text" id="itemName" autocomplete="off" required>
+            <ul id="suggestionList" hidden></ul>
+        </div>
+
+
 
         <label>
             Mængde

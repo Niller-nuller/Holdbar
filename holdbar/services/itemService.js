@@ -1,10 +1,6 @@
 const Item = require('../models/item');
 
-function createError(status, message) {
-    const error = new Error(message);
-    error.status = status;
-    return error;
-}
+const { createError } = require('../utils/httpError');
 
 async function create(userId, name, amount, expirationDate, category) {
     if (typeof category !== 'string' || category.trim() === '') {

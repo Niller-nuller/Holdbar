@@ -4,7 +4,6 @@ import {app} from "../holdbar/app.js";
 import mongoose from "mongoose";
 const User = require("../holdbar/models/User");
 const Item = require("../holdbar/models/item");
-
 const Moriarty = { email: 'item@example.com', password: 'password123' };
 const Holmes = { email: 'item2@example.com', password: 'password456' };
 
@@ -105,19 +104,36 @@ test('POST /api/items - should fail when not logged in', async () => {
     expect(response.status).toBe(401);
 });
 
-test('GET /api/items - should return my items, sorted by expiration', async () => {
+//test('GET /api/items - should return my items, sorted by expiration', async () => {
+ //   const agentA = await loginAgent(Moriarty);
+ //   const agentB = await loginAgent(Holmes);
+//
+//  await agentA.post('/api/items').send({ name: 'late', amount: '1', category: 'Kolonial', expirationDate: '2026-12-15' });
+//    await agentA.post('/api/items').send({ name: 'soon', amount: '1', category: 'Kolonial', expirationDate: '2024-12-15' });
+//    await agentB.post('/api/items').send({ name: 'not mine', amount: '1', category: 'Kolonial', expirationDate: '2025-12-15' });
+
+//    const response = await agentA.get('/api/items');
+
+//    expect(response.status).toBe(200);
+//    expect(response.body.map((item) => item.name)).toEqual(['soon', 'late']);
+//})
+test('GET /api/items - should return my items, sorted by expiration (including expired)', async () => {
     const agentA = await loginAgent(Moriarty);
     const agentB = await loginAgent(Holmes);
 
-    await agentA.post('/api/items').send({ name: 'late', amount: '1', category: 'Kolonial', expirationDate: '2026-12-15' });
-    await agentA.post('/api/items').send({ name: 'soon', amount: '1', category: 'Kolonial', expirationDate: '2024-12-15' });
-    await agentB.post('/api/items').send({ name: 'not mine', amount: '1', category: 'Kolonial', expirationDate: '2025-12-15' });
+    const userA = await User.findOne({ email: Moriarty.email });
+    const userB = await User.findOne({ email: Holmes.email });
+    console.log(userA._id.toString(), userB._id.toString());
+    await Item.create({ name: 'late', amount: '1', category: 'Kolonial', expirationDate: new Date('2026-12-15'), owner: userA._id });
+    await Item.create({ name: 'soon', amount: '1', category: 'Kolonial', expirationDate: new Date('2024-12-15'), owner: userA._id });
+    await Item.create({ name: 'not mine', amount: '1', category: 'Kolonial', expirationDate: new Date('2025-12-15'), owner: userB._id });
 
     const response = await agentA.get('/api/items');
-
+    const responseB = await agentB.get('/api/items');
     expect(response.status).toBe(200);
     expect(response.body.map((item) => item.name)).toEqual(['soon', 'late']);
-})
+    expect(responseB.body.map((item) => item.name)).toEqual(['not mine']);
+});
 
 test('GET /api/items/:id - should return my item', async () => {
     const agent = await loginAgent(Moriarty);
@@ -215,7 +231,7 @@ test('PATCH /api/items/:id - should fail with invalid data', async () => {
 
     const response = await agent.patch(`/api/items/${created.body._id}`).send({ expirationDate: 'invalid-date' });
 
-    expect(response.status).toBe(404);
+    expect(response.status).toBe(400);
     const item = await Item.findById(created.body._id);
     expect(item.expirationDate.toISOString().startsWith('2026-12-15')).toBe(true);
 
@@ -228,7 +244,7 @@ test('GET /api/meals/suggestions - should return a list of dishes based on fridg
     await agentA.post('/api/items').send({ name: 'Milk', amount: '1', category: 'Mejeri', expirationDate: '2024-12-15' });
     await agentA.post('/api/items').send({ name: 'Tomato', amount: '1', category: 'Frugt & grønt', expirationDate: '2025-12-15' });
 
-    const response = await agentA.get('/api/meals/suggestions');
+    const response = await agentA.get('/api/meals/mealSuggestions');
 
     expect(response.status).toBe(200);
     const names = response.body.map((meal) => meal.mealName);
@@ -238,7 +254,7 @@ test('GET /api/meals/suggestions - should return a list of dishes based on fridg
 test('GET /api/meals/suggestions - returns an empty list when the fridge is empty', async () => {
     const agentA = await loginAgent(Moriarty);
 
-    const response = await agentA.get('/api/meals/suggestions');
+    const response = await agentA.get('/api/meals/mealSuggestions');
 
     expect(response.status).toBe(200);
     expect(response.body).toHaveLength(0);
@@ -250,7 +266,7 @@ test('GET /api/meals/suggestions - matches a Danish fridge item to an English di
 
     await agentA.post('/api/items').send({ name: 'Hvidløg', amount: '1', category: 'Frugt & grønt', expirationDate: daysFromNow(10) });
 
-    const response = await agentA.get('/api/meals/suggestions');
+    const response = await agentA.get('/api/meals/mealSuggestions');
 
     expect(response.status).toBe(200);
     const names = response.body.map((meal) => meal.mealName);
