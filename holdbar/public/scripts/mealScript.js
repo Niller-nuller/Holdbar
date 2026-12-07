@@ -24,6 +24,8 @@ async function fetchMeals(url = '/api/meals') {
 
 function renderMeals(meals) {
     tableBody.innerHTML = '';
+    const ingredientsCell = document.createElement('td');
+    ingredientsCell.className = 'hide-sm';
 
     if (!meals || meals.length === 0) {
         tableBody.innerHTML = `<tr><td colspan="5">No meals found</td></tr>`;
@@ -72,7 +74,9 @@ function renderMeals(meals) {
         imageCell.appendChild(imageLink);
 
         const ingredientsCell = document.createElement('td');
-        ingredientsCell.textContent = meal.mealIngredients.map(mealIngredients => `${mealIngredients.name} ${mealIngredients.measure}`.trim())
+        ingredientsCell.className = 'hide-sm';
+        ingredientsCell.textContent = meal.mealIngredients
+            .map(mealIngredients => `${mealIngredients.name} ${mealIngredients.measure}`.trim())
             .join(', ');
 
         const categoryCell = document.createElement('td');

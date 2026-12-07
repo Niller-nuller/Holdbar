@@ -553,3 +553,144 @@ footer .settings-menu {
     height: 80px;
     object-fit: cover;
 }
+
+.autocomplete {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.autocomplete input {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0;
+}
+
+#ingredientSuggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+    background: white;
+    border: 1px solid #a5d6a7;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    overflow: hidden;
+}
+
+#ingredientSuggestions li {
+    padding: 0.7rem 0.8rem;
+    color: #1b5e20;
+    cursor: pointer;
+}
+
+#ingredientSuggestions li:hover,
+#ingredientSuggestions li.active {
+    background: #e8f5e9;
+}
+
+@media (max-width: 700px) {
+    .content-page,
+    .auth-page {
+        padding: 0.75rem 0.5rem 6rem;
+    }
+
+    .content-box,
+    .auth-box {
+        padding: 1rem;
+    }
+
+    input, select, textarea {
+        font-size: 16px !important;
+    }
+
+    .content-box button,
+    .auth-box button {
+        min-height: 44px; /* easy to tap */
+    }
+
+    .auth-box button {
+        width: auto;
+        flex: 1;
+    }
+
+    .content-box th,
+    .content-box td {
+        padding: 0.5rem 0.4rem;
+        font-size: 0.9rem;
+    }
+
+    .content-box td img,
+    #mealsView td img {
+        width: 60px;
+        height: 60px;
+        max-width: 60px;
+        max-height: 60px;
+        object-fit: cover;
+    }
+
+    .hide-sm {
+        display: none;
+    }
+
+    .toolbar,
+    .toolbar .filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar button,
+    .toolbar select {
+        width: 100%;
+    }
+
+    #categoryFilter {
+        margin: 0;
+    }
+
+    #showAddItemBtn {
+        width: 100%;
+    }
+
+    .actionCell button {
+        display: block;
+        width: 100%;
+        margin: 0 0 0.3rem;
+        padding: 0.4rem;
+        font-size: 0.85rem;
+    }
+
+    #addItemView {
+        padding: 1rem;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+
+    #mealImage {
+        max-width: 100%;
+    }
+
+    footer nav {
+        gap: 0.1rem;
+        padding: 0.6rem 3rem 0.6rem 0.4rem;
+        justify-content: space-around;
+    }
+
+    footer nav a {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    footer .settings {
+        right: 0.3rem;
+    }
+
+    footer .settings-menu {
+        min-width: 14rem;
+    }
+}
