@@ -11,9 +11,12 @@ function updateFavoriteButton() {
 
 favoriteBtn.addEventListener('click', async () => {
     favoriteBtn.disabled = true; // prevents double clicks while the request runs
-    await toggleFavorite(id);
-    updateFavoriteButton();
-    favoriteBtn.disabled = false;
+    try {
+        await toggleFavorite(id, favoriteIds);
+        updateFavoriteButton();
+    } finally {
+        favoriteBtn.disabled = false;
+    }
 });
 
 //her fra vises alle detaljerne til et måltid
