@@ -6,6 +6,7 @@ Setup
 3. Skriv 'npm install' og vent til den er færdig med at downloade og installe.
 4. Gå ind i server.js og ændre i uri "mongodb://127.0.0.1:27017/holdbar" til en passende mongodb adresse. Derefter gå ind i .env filen og ændre MONGO_URI til det samme.
 5. Kør server.js filen.
+
 Funktion 
 1. Åben browser og skriv http://localhost:3000
 2. Klik opret bruger og put ind gyldigt, men ikke rigtige information.
